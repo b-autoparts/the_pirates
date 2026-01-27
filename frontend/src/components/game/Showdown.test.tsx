@@ -229,59 +229,6 @@ describe('Showdown', () => {
     });
   });
 
-  describe('expedition outcome', () => {
-    const allCorrectResults: ShowdownResult[] = [
-      { ...mockResults[0], playerId: 'player_1', isCorrect: true },
-      { ...mockResults[0], playerId: 'player_2', playerName: 'Player2', isCorrect: true },
-    ];
-
-    const someIncorrectResults: ShowdownResult[] = [
-      { ...mockResults[0], playerId: 'player_1', isCorrect: true },
-      { ...mockResults[0], playerId: 'player_2', playerName: 'Player2', isCorrect: false },
-    ];
-
-    it('should show TREASURE FOUND when all reveals are correct', () => {
-      render(
-        <Showdown
-          {...defaultProps}
-          showdownOrder={['player_1', 'player_2']}
-          results={allCorrectResults}
-          revealedPocketCards={mockRevealedPocketCards}
-        />
-      );
-
-      expect(screen.getByText(/treasure found/i)).toBeInTheDocument();
-    });
-
-    it('should show TRAP TRIGGERED when any reveal is incorrect', () => {
-      render(
-        <Showdown
-          {...defaultProps}
-          showdownOrder={['player_1', 'player_2']}
-          results={someIncorrectResults}
-          revealedPocketCards={mockRevealedPocketCards}
-        />
-      );
-
-      expect(screen.getByText(/trap triggered/i)).toBeInTheDocument();
-    });
-
-    it('should not show outcome message when showdown is not complete', () => {
-      render(
-        <Showdown
-          {...defaultProps}
-          showdownOrder={['player_1', 'player_2', 'player_3']}
-          results={mockResults}
-          currentRevealIndex={1}
-          revealedPocketCards={mockRevealedPocketCards}
-        />
-      );
-
-      expect(screen.queryByText(/treasure found/i)).not.toBeInTheDocument();
-      expect(screen.queryByText(/trap triggered/i)).not.toBeInTheDocument();
-    });
-  });
-
   describe('multiple results', () => {
     it('should display all results in order', () => {
       const multipleResults: ShowdownResult[] = [

@@ -284,61 +284,104 @@ export function GameBoard() {
         <FlyingChip data={flyingChip} onComplete={handleFlyingComplete} />
       )}
 
-      {/* Game End / Heist End Controls */}
+      {/* Game End / Heist End Controls - Inline element */}
       {(gameEnded || heistEnded) && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-          <div className="bg-gray-900 rounded-lg p-8 text-center max-w-md">
+        <div className="max-w-5xl mx-auto px-4 mt-6 mb-32">
+          <div className={`
+            rounded-xl p-6 text-center animate-fade-in
+            ${gameState.status === 'game_won' || gameState.status === 'heist_success'
+              ? 'bg-gradient-to-r from-green-900/80 to-green-800/80 border-2 border-green-500'
+              : 'bg-gradient-to-r from-red-900/80 to-red-800/80 border-2 border-red-500'
+            }
+          `}>
             {gameState.status === 'game_won' && (
               <>
-                <h2 className="text-3xl font-bold text-yellow-400 mb-4">
-                  VICTORY!
-                </h2>
-                <p className="text-white mb-6">The Pirates found all three treasures!</p>
+                <div className="flex items-center justify-center gap-3 mb-3">
+                  <svg className="w-10 h-10 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </svg>
+                  <h2 className="text-3xl font-display font-bold text-yellow-400">
+                    VICTORY!
+                  </h2>
+                  <svg className="w-10 h-10 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </svg>
+                </div>
+                <p className="text-white mb-4">The crew found all three treasures!</p>
               </>
             )}
             {gameState.status === 'game_lost' && (
               <>
-                <h2 className="text-3xl font-bold text-red-400 mb-4">
+                <h2 className="text-3xl font-display font-bold text-red-400 mb-3">
                   BUSTED!
                 </h2>
-                <p className="text-white mb-6">The Pirates triggered too many traps!</p>
+                <p className="text-white mb-4">The crew triggered too many traps!</p>
               </>
             )}
             {gameState.status === 'heist_success' && (
-              <>
-                <h2 className="text-2xl font-bold text-green-400 mb-4">
-                  Treasure Found!
-                </h2>
-                <p className="text-white mb-6">
-                  Treasures: {gameState.vaultsOpened}/3 | Traps: {gameState.alarmsTriggered}/3
-                </p>
-              </>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <svg className="w-8 h-8 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M5 4h14a2 2 0 012 2v2H3V6a2 2 0 012-2zm-2 6h18v8a2 2 0 01-2 2H5a2 2 0 01-2-2v-8zm7 2v2h4v-2h-4z" />
+                  </svg>
+                  <div className="text-left">
+                    <h2 className="text-xl font-display font-bold text-green-400">
+                      Treasure Found!
+                    </h2>
+                    <p className="text-gray-300 text-sm">
+                      Treasures: {gameState.vaultsOpened}/3 | Traps: {gameState.alarmsTriggered}/3
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  {isHost ? (
+                    <Button onClick={handleNextHeist} variant="primary" size="md">
+                      Next Expedition
+                    </Button>
+                  ) : (
+                    <span className="text-gray-400 text-sm">Waiting for host...</span>
+                  )}
+                </div>
+              </div>
             )}
             {gameState.status === 'heist_failed' && (
-              <>
-                <h2 className="text-2xl font-bold text-red-400 mb-4">
-                  Trap Triggered!
-                </h2>
-                <p className="text-white mb-6">
-                  Treasures: {gameState.vaultsOpened}/3 | Traps: {gameState.alarmsTriggered}/3
-                </p>
-              </>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <svg className="w-8 h-8 text-red-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                  </svg>
+                  <div className="text-left">
+                    <h2 className="text-xl font-display font-bold text-red-400">
+                      Trap Triggered!
+                    </h2>
+                    <p className="text-gray-300 text-sm">
+                      Treasures: {gameState.vaultsOpened}/3 | Traps: {gameState.alarmsTriggered}/3
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  {isHost ? (
+                    <Button onClick={handleNextHeist} variant="primary" size="md">
+                      Next Expedition
+                    </Button>
+                  ) : (
+                    <span className="text-gray-400 text-sm">Waiting for host...</span>
+                  )}
+                </div>
+              </div>
             )}
 
-            {isHost && !gameEnded && (
-              <Button onClick={handleNextHeist} variant="primary" size="lg">
-                Start Next Expedition
-              </Button>
-            )}
-
-            {isHost && gameEnded && (
-              <Button onClick={handleReturnToLobby} variant="secondary" size="lg">
-                Return to Lobby
-              </Button>
-            )}
-
-            {!isHost && (
-              <p className="text-gray-400">Waiting for host...</p>
+            {/* Game end actions (centered, for final victory/defeat) */}
+            {gameEnded && (
+              <div className="mt-4">
+                {isHost ? (
+                  <Button onClick={handleReturnToLobby} variant="secondary" size="lg">
+                    Return to Lobby
+                  </Button>
+                ) : (
+                  <p className="text-gray-400">Waiting for host...</p>
+                )}
+              </div>
             )}
           </div>
         </div>
