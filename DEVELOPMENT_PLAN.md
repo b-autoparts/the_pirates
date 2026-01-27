@@ -1,6 +1,6 @@
-# The Gang Online - Development Plan
+# The Pirates Online - Development Plan
 
-A web-based multiplayer implementation of "The Gang" cooperative poker game.
+A web-based multiplayer implementation of "The Pirates" cooperative poker game.
 
 ---
 
@@ -498,7 +498,7 @@ function applySpecialist(game: GameState, specialist: SpecialistCard, params?: a
 ```
 ┌────────────────────────────────────────────┐
 │                                            │
-│              THE GANG                      │
+│              THE Pirates                   │
 │        The Cooperative Poker Game          │
 │                                            │
 │    ┌──────────────────────────────┐        │

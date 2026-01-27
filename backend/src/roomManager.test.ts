@@ -2,8 +2,13 @@ import * as roomManager from './roomManager';
 
 describe('roomManager', () => {
   beforeEach(() => {
-    // Reset rooms between tests by creating and removing test rooms
-    // We'll test each function independently
+    // Reset rooms between tests
+    roomManager.clearAllRooms();
+    roomManager.stopCleanup();
+  });
+
+  afterAll(() => {
+    roomManager.stopCleanup();
   });
 
   describe('createRoom', () => {
@@ -362,6 +367,138 @@ describe('roomManager', () => {
       const result = roomManager.resetGame('FAKE00');
 
       expect(result).toBeUndefined();
+    });
+  });
+
+  describe('Garbage Collection', () => {
+    describe('getRoomCount and getPlayerCount', () => {
+      it('should track room count', () => {
+        expect(roomManager.getRoomCount()).toBe(0);
+
+        roomManager.createRoom('Host1');
+        expect(roomManager.getRoomCount()).toBe(1);
+
+        roomManager.createRoom('Host2');
+        expect(roomManager.getRoomCount()).toBe(2);
+      });
+
+      it('should track player count', () => {
+        expect(roomManager.getPlayerCount()).toBe(0);
+
+        const { room } = roomManager.createRoom('Host');
+        expect(roomManager.getPlayerCount()).toBe(1);
+
+        roomManager.joinRoom(room.code, 'Player2');
+        expect(roomManager.getPlayerCount()).toBe(2);
+      });
+    });
+
+    describe('clearAllRooms', () => {
+      it('should remove all rooms and players', () => {
+        const { room } = roomManager.createRoom('Host1');
+        roomManager.joinRoom(room.code, 'Player');
+        roomManager.createRoom('Host2');
+
+        expect(roomManager.getRoomCount()).toBe(2);
+        expect(roomManager.getPlayerCount()).toBe(3);
+
+        roomManager.clearAllRooms();
+
+        expect(roomManager.getRoomCount()).toBe(0);
+        expect(roomManager.getPlayerCount()).toBe(0);
+      });
+    });
+
+    describe('setPlayerConnected tracks disconnect time', () => {
+      it('should track when all players disconnect', () => {
+        const { room, player } = roomManager.createRoom('Host');
+        const result = roomManager.joinRoom(room.code, 'Player2');
+
+        if (!('error' in result)) {
+          // Disconnect both players
+          roomManager.setPlayerConnected(player.id, false);
+          roomManager.setPlayerConnected(result.player.id, false);
+
+          // Room should still exist (cleanup hasn't run yet)
+          expect(roomManager.getRoom(room.code)).toBeDefined();
+        }
+      });
+
+      it('should clear disconnect time when a player reconnects', () => {
+        const { room, player } = roomManager.createRoom('Host');
+
+        // Disconnect
+        roomManager.setPlayerConnected(player.id, false);
+
+        // Reconnect
+        roomManager.setPlayerConnected(player.id, true);
+
+        // Room should still exist
+        expect(roomManager.getRoom(room.code)).toBeDefined();
+      });
+    });
+
+    describe('cleanupStaleRooms', () => {
+      it('should not clean up rooms with connected players', () => {
+        const { room } = roomManager.createRoom('Host');
+
+        const cleaned = roomManager.cleanupStaleRooms();
+
+        expect(cleaned).toBe(0);
+        expect(roomManager.getRoom(room.code)).toBeDefined();
+      });
+
+      it('should not clean up recently disconnected rooms', () => {
+        const { room, player } = roomManager.createRoom('Host');
+
+        // Disconnect the player
+        roomManager.setPlayerConnected(player.id, false);
+
+        // Cleanup immediately - should not clean (not stale yet)
+        const cleaned = roomManager.cleanupStaleRooms();
+
+        expect(cleaned).toBe(0);
+        expect(roomManager.getRoom(room.code)).toBeDefined();
+      });
+    });
+
+    describe('cleanupOldRooms', () => {
+      it('should not clean up young rooms', () => {
+        const { room } = roomManager.createRoom('Host');
+
+        const cleaned = roomManager.cleanupOldRooms();
+
+        expect(cleaned).toBe(0);
+        expect(roomManager.getRoom(room.code)).toBeDefined();
+      });
+    });
+
+    describe('runCleanup', () => {
+      it('should run both cleanup functions', () => {
+        const { room } = roomManager.createRoom('Host');
+
+        const result = roomManager.runCleanup();
+
+        expect(result.staleRooms).toBe(0);
+        expect(result.oldRooms).toBe(0);
+        expect(roomManager.getRoom(room.code)).toBeDefined();
+      });
+    });
+
+    describe('startCleanup and stopCleanup', () => {
+      it('should start and stop cleanup without errors', () => {
+        // Start cleanup
+        roomManager.startCleanup(60000);
+
+        // Should be idempotent
+        roomManager.startCleanup(60000);
+
+        // Stop cleanup
+        roomManager.stopCleanup();
+
+        // Should be idempotent
+        roomManager.stopCleanup();
+      });
     });
   });
 });

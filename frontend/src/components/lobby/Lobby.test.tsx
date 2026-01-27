@@ -175,30 +175,6 @@ describe('Lobby', () => {
       fireEvent.click(screen.getByRole('button', { name: /start game/i }));
       expect(mockEmit).toHaveBeenCalledWith('game:start');
     });
-
-    it('should show game mode selector only to host', () => {
-      setupStoreState(createRoom(3), 'player_1');
-      render(<Lobby />);
-
-      expect(screen.getByText('Game Mode:')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /basic/i })).toBeInTheDocument();
-    });
-
-    it('should not show game mode selector to non-host', () => {
-      setupStoreState(createRoom(3), 'player_2');
-      render(<Lobby />);
-
-      // Non-host should see the game mode text but not the buttons
-      expect(screen.queryByRole('button', { name: /basic/i })).not.toBeInTheDocument();
-    });
-
-    it('should emit room:setGameMode when game mode is changed', () => {
-      setupStoreState(createRoom(3), 'player_1');
-      render(<Lobby />);
-
-      fireEvent.click(screen.getByRole('button', { name: /advanced/i }));
-      expect(mockEmit).toHaveBeenCalledWith('room:setGameMode', { gameMode: 'advanced' });
-    });
   });
 
   describe('leave room', () => {

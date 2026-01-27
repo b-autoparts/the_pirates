@@ -73,7 +73,7 @@ export const HAND_RANK_NAMES: Record<HandRank, string> = {
 };
 
 export type Round = 'pre_flop' | 'flop' | 'turn' | 'river' | 'showdown';
-export type GameMode = 'basic' | 'advanced' | 'professional' | 'master_thief';
+export type GameMode = 'basic' | 'advanced' | 'professional' | 'pirate_legend';
 export type GameStatus = 'waiting' | 'in_progress' | 'heist_success' | 'heist_failed' | 'game_won' | 'game_lost';
 
 export interface ShowdownResult {

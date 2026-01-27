@@ -1,7 +1,7 @@
 {
-  "name": "the-gang-backend",
+  "name": "the-pirates-backend",
   "version": "1.0.0",
-  "description": "The Gang - Backend Socket.io Server",
+  "description": "The Pirates - Backend Socket.io Server",
   "main": "dist/index.js",
   "scripts": {
     "dev": "ts-node-dev --respawn src/index.ts",

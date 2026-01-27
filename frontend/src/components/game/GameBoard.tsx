@@ -246,7 +246,7 @@ export function GameBoard() {
                 <h2 className="text-3xl font-bold text-yellow-400 mb-4">
                   VICTORY!
                 </h2>
-                <p className="text-white mb-6">The Gang successfully cracked all three vaults!</p>
+                <p className="text-white mb-6">The Pirates found all three treasures!</p>
               </>
             )}
             {gameState.status === 'game_lost' && (
@@ -254,33 +254,33 @@ export function GameBoard() {
                 <h2 className="text-3xl font-bold text-red-400 mb-4">
                   BUSTED!
                 </h2>
-                <p className="text-white mb-6">The Gang triggered too many alarms!</p>
+                <p className="text-white mb-6">The Pirates triggered too many traps!</p>
               </>
             )}
             {gameState.status === 'heist_success' && (
               <>
                 <h2 className="text-2xl font-bold text-green-400 mb-4">
-                  Heist Successful!
+                  Treasure Found!
                 </h2>
                 <p className="text-white mb-6">
-                  Vaults: {gameState.vaultsOpened}/3 | Alarms: {gameState.alarmsTriggered}/3
+                  Treasures: {gameState.vaultsOpened}/3 | Traps: {gameState.alarmsTriggered}/3
                 </p>
               </>
             )}
             {gameState.status === 'heist_failed' && (
               <>
                 <h2 className="text-2xl font-bold text-red-400 mb-4">
-                  Alarm Triggered!
+                  Trap Triggered!
                 </h2>
                 <p className="text-white mb-6">
-                  Vaults: {gameState.vaultsOpened}/3 | Alarms: {gameState.alarmsTriggered}/3
+                  Treasures: {gameState.vaultsOpened}/3 | Traps: {gameState.alarmsTriggered}/3
                 </p>
               </>
             )}
 
             {isHost && !gameEnded && (
               <Button onClick={handleNextHeist} variant="primary" size="lg">
-                Start Next Heist
+                Start Next Expedition
               </Button>
             )}
 

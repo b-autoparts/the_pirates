@@ -1,6 +1,6 @@
-# The Gang Online
+# The Pirates Online
 
-A web-based multiplayer cooperative poker game where 3-6 players work together to complete heists using poker hand evaluations. Based on the board game "The Gang" - you win or lose as a team.
+A web-based multiplayer cooperative poker game where 3-6 players work together as pirates on treasure expeditions using poker hand evaluations. You win or lose as a crew!
 
 ## Prerequisites
 
@@ -110,8 +110,8 @@ the_gang/
 1. Create a room or join with a room code
 2. Wait for 3-6 players to join
 3. Host starts the game
-4. Complete 5 heists using poker hands
-5. Open 3 vaults to win, trigger 3 alarms to lose
+4. Complete expeditions using poker hands
+5. Find 3 treasures to win, trigger 3 traps to lose
 
 See [RULES.md](RULES.md) for detailed game rules.
 
@@ -120,6 +120,6 @@ See [RULES.md](RULES.md) for detailed game rules.
 | Mode | Description |
 |------|-------------|
 | Basic | Standard rules |
-| Advanced | Challenge & Specialist cards after heists |
+| Advanced | Challenge & Specialist cards after expeditions |
 | Professional | Challenge cards from start |
-| Master Thief | Hardest - 2 alarms to lose, no specialists |
+| Pirate Legend | Hardest - 2 traps to lose, no specialists |

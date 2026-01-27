@@ -229,7 +229,7 @@ describe('Showdown', () => {
     });
   });
 
-  describe('heist outcome', () => {
+  describe('expedition outcome', () => {
     const allCorrectResults: ShowdownResult[] = [
       { ...mockResults[0], playerId: 'player_1', isCorrect: true },
       { ...mockResults[0], playerId: 'player_2', playerName: 'Player2', isCorrect: true },
@@ -240,7 +240,7 @@ describe('Showdown', () => {
       { ...mockResults[0], playerId: 'player_2', playerName: 'Player2', isCorrect: false },
     ];
 
-    it('should show HEIST SUCCESSFUL when all reveals are correct', () => {
+    it('should show TREASURE FOUND when all reveals are correct', () => {
       render(
         <Showdown
           {...defaultProps}
@@ -250,10 +250,10 @@ describe('Showdown', () => {
         />
       );
 
-      expect(screen.getByText(/heist successful/i)).toBeInTheDocument();
+      expect(screen.getByText(/treasure found/i)).toBeInTheDocument();
     });
 
-    it('should show ALARM TRIGGERED when any reveal is incorrect', () => {
+    it('should show TRAP TRIGGERED when any reveal is incorrect', () => {
       render(
         <Showdown
           {...defaultProps}
@@ -263,7 +263,7 @@ describe('Showdown', () => {
         />
       );
 
-      expect(screen.getByText(/alarm triggered/i)).toBeInTheDocument();
+      expect(screen.getByText(/trap triggered/i)).toBeInTheDocument();
     });
 
     it('should not show outcome message when showdown is not complete', () => {
@@ -277,8 +277,8 @@ describe('Showdown', () => {
         />
       );
 
-      expect(screen.queryByText(/heist successful/i)).not.toBeInTheDocument();
-      expect(screen.queryByText(/alarm triggered/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/treasure found/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/trap triggered/i)).not.toBeInTheDocument();
     });
   });
 

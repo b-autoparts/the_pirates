@@ -2,31 +2,68 @@ import { Server, Socket } from 'socket.io';
 import * as roomManager from './roomManager';
 import * as gameEngine from './game/gameEngine';
 import { GameMode } from './game/types';
+import {
+  sanitizePlayerName,
+  validateRoomCode,
+  validateGameMode,
+  validateChipId,
+  rateLimiter,
+} from './validation';
 
 interface SocketData {
   playerId?: string;
   roomCode?: string;
 }
 
+// Start rate limiter cleanup
+rateLimiter.startCleanup();
+
 export function setupSocketHandlers(io: Server) {
   io.on('connection', (socket: Socket) => {
     console.log('Client connected:', socket.id);
     const data: SocketData = {};
 
+    // Rate limit middleware for all events
+    socket.use((packet, next) => {
+      if (!rateLimiter.check(socket.id)) {
+        return next(new Error('Rate limit exceeded'));
+      }
+      next();
+    });
+
     // Create Room
     socket.on('room:create', ({ playerName, gameMode }: { playerName: string; gameMode?: GameMode }) => {
-      const { room, player } = roomManager.createRoom(playerName, gameMode || 'basic');
+      const validName = sanitizePlayerName(playerName);
+      if (!validName) {
+        socket.emit('room:error', { message: 'Invalid player name' });
+        return;
+      }
+
+      const validMode = validateGameMode(gameMode) || 'basic';
+      const { room, player } = roomManager.createRoom(validName, validMode);
       data.playerId = player.id;
       data.roomCode = room.code;
 
       socket.join(room.code);
       socket.emit('room:created', { roomCode: room.code, player, room });
-      console.log(`Room ${room.code} created by ${playerName}`);
+      console.log(`Room ${room.code} created by ${validName}`);
     });
 
     // Join Room
     socket.on('room:join', ({ roomCode, playerName }: { roomCode: string; playerName: string }) => {
-      const result = roomManager.joinRoom(roomCode, playerName);
+      const validCode = validateRoomCode(roomCode);
+      if (!validCode) {
+        socket.emit('room:error', { message: 'Invalid room code' });
+        return;
+      }
+
+      const validName = sanitizePlayerName(playerName);
+      if (!validName) {
+        socket.emit('room:error', { message: 'Invalid player name' });
+        return;
+      }
+
+      const result = roomManager.joinRoom(validCode, validName);
 
       if ('error' in result) {
         socket.emit('room:error', { message: result.error });
@@ -40,7 +77,7 @@ export function setupSocketHandlers(io: Server) {
       socket.join(room.code);
       socket.emit('room:joined', { room, player });
       socket.to(room.code).emit('room:playerJoined', { player, players: room.players });
-      console.log(`${playerName} joined room ${room.code}`);
+      console.log(`${validName} joined room ${room.code}`);
     });
 
     // Leave Room
@@ -72,7 +109,14 @@ export function setupSocketHandlers(io: Server) {
     // Set Game Mode
     socket.on('room:setGameMode', ({ gameMode }: { gameMode: GameMode }) => {
       if (!data.roomCode) return;
-      const room = roomManager.setGameMode(data.roomCode, gameMode);
+
+      const validMode = validateGameMode(gameMode);
+      if (!validMode) {
+        socket.emit('room:error', { message: 'Invalid game mode' });
+        return;
+      }
+
+      const room = roomManager.setGameMode(data.roomCode, validMode);
       if (room) {
         io.to(data.roomCode).emit('room:gameModeChanged', { gameMode: room.gameMode });
       }
@@ -115,10 +159,16 @@ export function setupSocketHandlers(io: Server) {
     socket.on('game:takeChip', ({ chipId }: { chipId: string }) => {
       if (!data.roomCode || !data.playerId) return;
 
+      const validChipId = validateChipId(chipId);
+      if (!validChipId) {
+        socket.emit('game:error', { message: 'Invalid chip' });
+        return;
+      }
+
       const room = roomManager.getRoom(data.roomCode);
       if (!room?.gameState) return;
 
-      const updatedState = gameEngine.takeChip(room.gameState, data.playerId, chipId);
+      const updatedState = gameEngine.takeChip(room.gameState, data.playerId, validChipId);
       roomManager.updateGameState(data.roomCode, updatedState);
 
       // Broadcast chip taken
@@ -152,10 +202,16 @@ export function setupSocketHandlers(io: Server) {
     socket.on('game:returnChip', ({ chipId }: { chipId: string }) => {
       if (!data.roomCode || !data.playerId) return;
 
+      const validChipId = validateChipId(chipId);
+      if (!validChipId) {
+        socket.emit('game:error', { message: 'Invalid chip' });
+        return;
+      }
+
       const room = roomManager.getRoom(data.roomCode);
       if (!room?.gameState) return;
 
-      const updatedState = gameEngine.returnChip(room.gameState, data.playerId, chipId);
+      const updatedState = gameEngine.returnChip(room.gameState, data.playerId, validChipId);
       roomManager.updateGameState(data.roomCode, updatedState);
 
       io.to(data.roomCode).emit('game:chipReturned', {

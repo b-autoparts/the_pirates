@@ -1,14 +1,12 @@
-# The Gang - The Cooperative Poker Game
+# The Pirates - The Cooperative Poker Game
 
 **For 3-6 players, ages 10 and up**
-
-*By John Cooper & Kory Heath*
 
 ---
 
 ## Overview
 
-You are **THE GANG** - a group of professional thieves ready to commit a series of heists! The success of these heists hangs on The Gang's perfect coordination. To win the game, you'll have to work together to crack three vaults without tripping the alarm three times.
+You are **THE PIRATES** - a crew of treasure hunters ready to embark on a series of expeditions! The success of these expeditions hangs on the crew's perfect coordination. To win the game, you'll have to work together to find three treasures without triggering three traps.
 
 And how exactly will you do it? You'll play poker... **cooperatively!**
 
@@ -17,7 +15,7 @@ And how exactly will you do it? You'll play poker... **cooperatively!**
 ## Key Concepts
 
 ### Poker Foundation
-The Gang is based on **Texas Hold 'em** poker. Knowledge of Texas Hold 'em will help, but even absolute poker beginners can easily pick up the game.
+The Pirates is based on **Texas Hold 'em** poker. Knowledge of Texas Hold 'em will help, but even absolute poker beginners can easily pick up the game.
 
 ### Cooperative Play
 You **win or lose together**. You can only win if you correctly evaluate your fellow players' cards. **Contrary to normal poker, you absolutely do not want to bluff!**
@@ -38,8 +36,8 @@ You **win or lose together**. You can only win if you correctly evaluate your fe
 
 ### Cards (90 total)
 - 52 Playing cards
-- 3 Vault cards
-- 3 Alarm cards
+- 3 Treasure cards
+- 3 Trap cards
 - 6 "Gameplay" overview cards
 - 6 "Hand Ranking" overview cards
 - 10 Challenge cards (for Advanced modes)
@@ -55,7 +53,7 @@ You **win or lose together**. You can only win if you correctly evaluate your fe
 
 ## Game Setup (Basic Game)
 
-1. Lay the **three alarm cards** and **three vault cards** with the **gray sides up** at the edge of the playing area
+1. Lay the **three trap cards** and **three treasure cards** with the **gray sides up** at the edge of the playing area
 
 2. Each player receives one **"Gameplay" overview card** and one **"Hand Ranking" overview card**
 
@@ -71,16 +69,16 @@ You **win or lose together**. You can only win if you correctly evaluate your fe
 
 ## Game Structure
 
-A full game consists of **3 to 5 heists**. Each heist has **4 rounds**.
+A full game consists of **3 to 5 expeditions**. Each expedition has **4 rounds**.
 
 | Outcome | Result |
 |---------|--------|
-| **WIN** | Successfully flip 3 vault cards to gold |
-| **LOSE** | Must flip 3 alarm cards to red |
+| **WIN** | Successfully flip 3 treasure cards to gold |
+| **LOSE** | Must flip 3 trap cards to red |
 
 ---
 
-## Gameplay - Heist Process
+## Gameplay - Expedition Process
 
 ### Round 1: "Pre-Flop"
 
@@ -154,10 +152,10 @@ Each player declares their **best possible poker hand** made up of exactly **5 c
 
 | Result | What Happens |
 |--------|--------------|
-| **All Correct** | Each player reveals an equally strong or stronger hand than the previous player. Flip a **vault card to gold**. |
-| **At Least One Mistake** | Someone reveals a weaker hand than a previously revealed hand. Flip an **alarm card to red**. |
+| **All Correct** | Each player reveals an equally strong or stronger hand than the previous player. Flip a **treasure card to gold**. |
+| **At Least One Mistake** | Someone reveals a weaker hand than a previously revealed hand. Flip a **trap card to red**. |
 
-After the Showdown, begin the next heist with Round 1.
+After the Showdown, begin the next expedition with Round 1.
 
 ---
 
@@ -217,19 +215,19 @@ Add **Specialist** and **Challenge cards** after gaining experience with the bas
 
 ### Setup
 - Order cards 1-10 for first playthrough
-- First heist plays without these cards
-- After each heist, activate a card based on outcome
+- First expedition plays without these cards
+- After each expedition, activate a card based on outcome
 
-### After a Successful Heist
-- Reveal top **Challenge card** (makes next heist harder)
-- Active for **one heist only**
-- Return to bottom of stack after heist
+### After a Successful Expedition
+- Reveal top **Challenge card** (makes next expedition harder)
+- Active for **one expedition only**
+- Return to bottom of stack after expedition
 
-### After a Failed Heist
-- Reveal top **Specialist card** (makes next heist easier)
+### After a Failed Expedition
+- Reveal top **Specialist card** (makes next expedition easier)
 - Some help automatically from Round 1
 - Others require group decision on when/who uses it
-- Active for **one heist only** (whether used or not)
+- Active for **one expedition only** (whether used or not)
 
 ---
 
@@ -238,19 +236,19 @@ Add **Specialist** and **Challenge cards** after gaining experience with the bas
 Same as Advanced Mode with these changes:
 - Remove "1) Quick Access" challenge card
 - Reveal a **random challenge card** at game start
-- This challenge is active for **ALL heists**
-- From second heist onward: either 2 challenge cards OR 1 challenge + 1 specialist
+- This challenge is active for **ALL expeditions**
+- From second expedition onward: either 2 challenge cards OR 1 challenge + 1 specialist
 
 ---
 
-## Master Thief Mode
+## Pirate Legend Mode
 
 Same as Advanced Mode with these changes:
 - Remove "1) Quick Access" challenge card
-- Remove **one alarm card** - lose after only **2 alarms**
+- Remove **one trap card** - lose after only **2 traps**
 - **No specialist cards**
 - Reveal **2 random challenge cards** at start
-- Each subsequent heist: discard lowest-numbered challenge, reveal new one
+- Each subsequent expedition: discard lowest-numbered challenge, reveal new one
 - **Always 2 challenge cards active**
 
 ---
@@ -262,12 +260,12 @@ Same as Advanced Mode with these changes:
 | 1 | **Quick Access** | No white chips in Round 1. Deal pocket cards, then immediately flip 3 community cards and proceed to Round 2. |
 | 2 | **Noise Sensors** | Flip 1-star chips for Rounds 1, 2, and 3 to dark side. These chips cannot change owners once taken. |
 | 3 | **Motion Detector** | If any community card in Round 2 is J, Q, or K: Player with white 1-star chip discards pocket cards and draws new ones. |
-| 4 | **Retina Scan** | Before highest red chip player reveals: Others must agree on a card value (2-A) they believe that player has. Wrong guess = failed heist. |
+| 4 | **Retina Scan** | Before highest red chip player reveals: Others must agree on a card value (2-A) they believe that player has. Wrong guess = failed expedition. |
 | 5 | **Hasty Getaway** | No orange chips in Round 3. Reveal fourth community card and go straight to Round 4. |
 | 6 | **Ventilation Shaft** | Flip highest-value chips for Rounds 1, 2, and 3 to dark side. These cannot change owners once taken. |
 | 7 | **Laser Tripwires** | If NO community card in Round 2 is J, Q, or K: Player with highest white chip discards pocket cards and draws new ones. |
 | 8 | **Blackout** | Discard all chips from previous round at the start of Rounds 2, 3, and 4. Pay close attention to chip changes! |
-| 9 | **Fingerprint Scan** | Before highest red chip player reveals: Others must agree on the hand ranking (High Card to Royal Flush) that player has. Wrong guess = failed heist. |
+| 9 | **Fingerprint Scan** | Before highest red chip player reveals: Others must agree on the hand ranking (High Card to Royal Flush) that player has. Wrong guess = failed expedition. |
 | 10 | **Security Cameras** | Each player receives 3 pocket cards instead of 2. Build best 5-card hand from 8 cards. |
 
 ---
@@ -291,7 +289,7 @@ Same as Advanced Mode with these changes:
 
 ## Quick Reference
 
-### Heist Flow
+### Expedition Flow
 ```
 Round 1 (Pre-Flop)     -> Deal 2 pocket cards -> Take WHITE chips
 Round 2 (Flop)         -> Reveal 3 community  -> Take YELLOW chips
@@ -301,8 +299,8 @@ Showdown               -> Reveal hands in RED chip order (1-star first)
 ```
 
 ### Win/Lose Conditions
-- **WIN:** 3 successful heists (3 gold vaults)
-- **LOSE:** 3 failed heists (3 red alarms)
+- **WIN:** 3 successful expeditions (3 gold treasures)
+- **LOSE:** 3 failed expeditions (3 red traps)
 
 ### Communication Reminder
 - NO showing, saying, or hinting about your cards

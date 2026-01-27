@@ -6,6 +6,16 @@ import { MIN_PLAYERS, MAX_PLAYERS } from './game/constants';
 const rooms = new Map<string, Room>();
 const playerRooms = new Map<string, string>(); // playerId -> roomCode
 
+// Garbage collection constants
+const STALE_ROOM_TIMEOUT = 30 * 60 * 1000; // 30 minutes with all players disconnected
+const MAX_ROOM_AGE = 24 * 60 * 60 * 1000; // 24 hours max room lifetime
+const CLEANUP_INTERVAL = 5 * 60 * 1000; // Run cleanup every 5 minutes
+
+// Track when all players became disconnected (for stale detection)
+const roomDisconnectTime = new Map<string, number>();
+
+let cleanupInterval: NodeJS.Timeout | null = null;
+
 function generateRoomCode(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let code = '';
@@ -124,6 +134,18 @@ export function setPlayerConnected(playerId: string, connected: boolean): Room |
     player.isConnected = connected;
   }
 
+  // Track disconnection time for garbage collection
+  const allDisconnected = room.players.every(p => !p.isConnected);
+  if (allDisconnected) {
+    // All players disconnected - start the stale timer
+    if (!roomDisconnectTime.has(room.code)) {
+      roomDisconnectTime.set(room.code, Date.now());
+    }
+  } else {
+    // At least one player connected - clear the stale timer
+    roomDisconnectTime.delete(room.code);
+  }
+
   return room;
 }
 
@@ -177,4 +199,118 @@ export function resetGame(roomCode: string): Room | undefined {
     }));
   }
   return room;
+}
+
+// ============================================
+// Garbage Collection
+// ============================================
+
+/**
+ * Remove rooms where all players have been disconnected for too long
+ */
+export function cleanupStaleRooms(): number {
+  const now = Date.now();
+  let cleanedCount = 0;
+
+  for (const [roomCode, disconnectTime] of roomDisconnectTime) {
+    if (now - disconnectTime >= STALE_ROOM_TIMEOUT) {
+      const room = rooms.get(roomCode);
+      if (room) {
+        // Clean up player references
+        for (const player of room.players) {
+          playerRooms.delete(player.id);
+        }
+        rooms.delete(roomCode);
+        cleanedCount++;
+        console.log(`Garbage collected stale room: ${roomCode} (all players disconnected for ${Math.round((now - disconnectTime) / 60000)} minutes)`);
+      }
+      roomDisconnectTime.delete(roomCode);
+    }
+  }
+
+  return cleanedCount;
+}
+
+/**
+ * Remove rooms that have existed for too long (prevents memory leaks)
+ */
+export function cleanupOldRooms(): number {
+  const now = Date.now();
+  let cleanedCount = 0;
+
+  for (const [roomCode, room] of rooms) {
+    const age = now - room.createdAt.getTime();
+    if (age >= MAX_ROOM_AGE) {
+      // Clean up player references
+      for (const player of room.players) {
+        playerRooms.delete(player.id);
+      }
+      rooms.delete(roomCode);
+      roomDisconnectTime.delete(roomCode);
+      cleanedCount++;
+      console.log(`Garbage collected old room: ${roomCode} (age: ${Math.round(age / 3600000)} hours)`);
+    }
+  }
+
+  return cleanedCount;
+}
+
+/**
+ * Run all cleanup tasks
+ */
+export function runCleanup(): { staleRooms: number; oldRooms: number } {
+  const staleRooms = cleanupStaleRooms();
+  const oldRooms = cleanupOldRooms();
+  return { staleRooms, oldRooms };
+}
+
+/**
+ * Start periodic garbage collection
+ */
+export function startCleanup(intervalMs: number = CLEANUP_INTERVAL): void {
+  if (cleanupInterval) return;
+
+  cleanupInterval = setInterval(() => {
+    const { staleRooms, oldRooms } = runCleanup();
+    if (staleRooms > 0 || oldRooms > 0) {
+      console.log(`Garbage collection: cleaned ${staleRooms} stale rooms, ${oldRooms} old rooms. Active rooms: ${rooms.size}`);
+    }
+  }, intervalMs);
+  cleanupInterval.unref(); // Don't block process exit
+
+  console.log('Room garbage collection started');
+}
+
+/**
+ * Stop periodic garbage collection
+ */
+export function stopCleanup(): void {
+  if (cleanupInterval) {
+    clearInterval(cleanupInterval);
+    cleanupInterval = null;
+    console.log('Room garbage collection stopped');
+  }
+}
+
+/**
+ * Get current room count (for monitoring)
+ */
+export function getRoomCount(): number {
+  return rooms.size;
+}
+
+/**
+ * Get current player count (for monitoring)
+ */
+export function getPlayerCount(): number {
+  return playerRooms.size;
+}
+
+/**
+ * Clear all rooms (for testing)
+ */
+export function clearAllRooms(): void {
+  rooms.clear();
+  playerRooms.clear();
+  roomDisconnectTime.clear();
 }

@@ -1,7 +1,7 @@
 {
-  "name": "the-gang-online",
+  "name": "the-pirates-online",
   "version": "1.0.0",
-  "description": "The Gang - A Cooperative Poker Game",
+  "description": "The Pirates - A Cooperative Poker Game",
   "private": true,
   "scripts": {
     "install:all": "cd backend && npm install && cd ../frontend && npm install",

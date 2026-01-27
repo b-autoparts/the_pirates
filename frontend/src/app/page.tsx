@@ -183,7 +183,7 @@ export default function Home() {
     return (
       <main className="min-h-screen p-8">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">THE GANG</h1>
+          <h1 className="text-4xl font-bold text-white mb-2">THE PIRATES</h1>
           <p className="text-gray-400">The Cooperative Poker Game</p>
         </div>
         <Lobby />
@@ -195,7 +195,7 @@ export default function Home() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center p-8">
       <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold text-white mb-4">THE GANG</h1>
+        <h1 className="text-5xl font-bold text-white mb-4">THE PIRATES</h1>
         <p className="text-xl text-gray-400">The Cooperative Poker Game</p>
         <p className="text-gray-500 mt-2">
           {isConnected ? (

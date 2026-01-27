@@ -10,11 +10,11 @@ export function VaultAlarmTracker({ vaultsOpened, alarmsTriggered, currentHeist 
   return (
     <div className="flex items-center gap-6 bg-gray-800/80 px-6 py-3 rounded-lg">
       <div className="text-white font-semibold">
-        Heist {currentHeist}
+        Expedition {currentHeist}
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="text-yellow-400 font-semibold">Vaults:</span>
+        <span className="text-yellow-400 font-semibold">Treasures:</span>
         <div className="flex gap-1">
           {[0, 1, 2].map((i) => (
             <div
@@ -30,7 +30,7 @@ export function VaultAlarmTracker({ vaultsOpened, alarmsTriggered, currentHeist 
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="text-red-400 font-semibold">Alarms:</span>
+        <span className="text-red-400 font-semibold">Traps:</span>
         <div className="flex gap-1">
           {[0, 1, 2].map((i) => (
             <div

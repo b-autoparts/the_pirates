@@ -4,7 +4,6 @@ import { useCallback } from 'react';
 import { useGameStore } from '@/stores/gameStore';
 import { getSocket } from '@/lib/socket';
 import { Button } from '@/components/ui/Button';
-import { GameMode } from '@/types';
 
 export function Lobby() {
   const { room, playerId } = useGameStore();
@@ -45,10 +44,6 @@ export function Lobby() {
     }
     document.body.removeChild(textArea);
   };
-
-  const handleSetGameMode = useCallback((mode: GameMode) => {
-    socket.emit('room:setGameMode', { gameMode: mode });
-  }, [socket]);
 
   if (!room) {
     return <div className="text-white">Loading...</div>;
@@ -102,37 +97,6 @@ export function Lobby() {
             ))}
           </div>
         </div>
-
-        {isHost && (
-          <div className="mb-6">
-            <h3 className="text-gray-400 text-sm mb-2">Game Mode:</h3>
-            <div className="grid grid-cols-2 gap-2">
-              {(['basic', 'advanced', 'professional', 'master_thief'] as GameMode[]).map((mode) => (
-                <button
-                  key={mode}
-                  onClick={() => handleSetGameMode(mode)}
-                  className={`p-2 rounded-lg text-sm font-medium transition-colors ${
-                    room.gameMode === mode
-                      ? 'bg-green-600 text-white'
-                      : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                  }`}
-                >
-                  {mode.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {!isHost && (
-          <div className="mb-6">
-            <p className="text-gray-400 text-sm">
-              Game Mode: <span className="text-white font-medium">
-                {room.gameMode.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
-              </span>
-            </p>
-          </div>
-        )}
 
         <div className="flex gap-2">
           <Button onClick={handleLeaveRoom} variant="danger" className="flex-1">

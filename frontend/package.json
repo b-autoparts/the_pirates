@@ -1,7 +1,7 @@
 {
-  "name": "the-gang-frontend",
+  "name": "the-pirates-frontend",
   "version": "1.0.0",
-  "description": "The Gang - Frontend React App",
+  "description": "The Pirates - Frontend React App",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

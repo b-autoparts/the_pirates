@@ -5,7 +5,7 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'The Gang - Cooperative Poker Game',
+  title: 'The Pirates - Cooperative Poker Game',
   description: 'A web-based multiplayer cooperative poker game',
 };
 

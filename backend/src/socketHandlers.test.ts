@@ -56,6 +56,7 @@ describe('socketHandlers', () => {
       to: jest.fn().mockReturnValue({
         emit: jest.fn(),
       }),
+      use: jest.fn(), // Rate limit middleware
     };
 
     mockIo = {
@@ -202,6 +203,7 @@ describe('socketHandlers', () => {
         join: jest.fn(),
         leave: jest.fn(),
         to: jest.fn().mockReturnValue({ emit: jest.fn() }),
+        use: jest.fn(),
       };
 
       mockIo.on.mockImplementation((event: string, handler: Function) => {
@@ -364,6 +366,7 @@ describe('socketHandlers', () => {
         join: jest.fn(),
         leave: jest.fn(),
         to: jest.fn().mockReturnValue({ emit: jest.fn() }),
+        use: jest.fn(),
       };
 
       mockIo.on.mockImplementation((event: string, handler: Function) => {
@@ -629,6 +632,7 @@ describe('socketHandlers', () => {
         join: jest.fn(),
         leave: jest.fn(),
         to: jest.fn().mockReturnValue({ emit: jest.fn() }),
+        use: jest.fn(),
       };
 
       mockIo.on.mockImplementation((event: string, handler: Function) => {

@@ -93,8 +93,8 @@ export function Showdown({
         }`}>
           <p className="text-white font-bold">
             {results.every(r => r.isCorrect)
-              ? 'HEIST SUCCESSFUL!'
-              : 'ALARM TRIGGERED!'
+              ? 'TREASURE FOUND!'
+              : 'TRAP TRIGGERED!'
             }
           </p>
         </div>
