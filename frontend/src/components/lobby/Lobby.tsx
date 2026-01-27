@@ -50,7 +50,7 @@ export function Lobby() {
   }
 
   const isHost = room.hostId === playerId;
-  const canStart = room.players.length >= 3;
+  const canStart = room.players.length >= 2;
 
   return (
     <div className="max-w-lg mx-auto">
@@ -108,7 +108,7 @@ export function Lobby() {
               disabled={!canStart}
               className="flex-1"
             >
-              {canStart ? 'Start Game' : `Need ${3 - room.players.length} more`}
+              {canStart ? 'Start Game' : `Need ${2 - room.players.length} more`}
             </Button>
           )}
         </div>
@@ -116,7 +116,7 @@ export function Lobby() {
 
       <div className="text-center text-gray-400 text-sm">
         <p>Share the room code with your friends!</p>
-        <p>Minimum 3 players required to start.</p>
+        <p>Minimum 2 players required to start.</p>
       </div>
     </div>
   );

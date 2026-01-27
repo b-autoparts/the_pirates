@@ -11,7 +11,7 @@ export const ROUND_CHIP_COLORS = {
 } as const;
 
 export const MAX_PLAYERS = 10;
-export const MIN_PLAYERS = 3;
+export const MIN_PLAYERS = 2;
 export const VAULTS_TO_WIN = 3;
 export const ALARMS_TO_LOSE = 3;
 export const POCKET_CARDS_COUNT = 2;

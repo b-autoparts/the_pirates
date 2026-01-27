@@ -11,6 +11,17 @@ describe('Input', () => {
     user = userEvent.setup();
   });
 
+  describe('component export', () => {
+    it('should be a valid React component (function)', () => {
+      expect(typeof Input).toBe('function');
+    });
+
+    it('should be importable and renderable', () => {
+      // This test catches "Component is not a function" errors
+      expect(() => render(<Input value="" onChange={mockOnChange} />)).not.toThrow();
+    });
+  });
+
   describe('rendering', () => {
     it('should render with value', () => {
       render(<Input value="test" onChange={mockOnChange} />);
@@ -64,9 +75,9 @@ describe('Input', () => {
   });
 
   describe('className', () => {
-    it('should apply custom className', () => {
-      render(<Input value="" onChange={mockOnChange} className="custom-class" />);
-      expect(screen.getByRole('textbox')).toHaveClass('custom-class');
+    it('should apply custom className to wrapper', () => {
+      const { container } = render(<Input value="" onChange={mockOnChange} className="custom-class" />);
+      expect(container.firstChild).toHaveClass('custom-class');
     });
   });
 

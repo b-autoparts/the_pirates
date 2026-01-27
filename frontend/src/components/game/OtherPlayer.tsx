@@ -2,12 +2,12 @@
 
 import { PublicPlayer, Card as CardType, Chip as ChipType, ChipColor } from '@/types';
 import { Card } from '@/components/ui/Card';
-import { ChipStack } from '@/components/ui/Chip';
+import { ChipStack, ChipGrabInfo } from '@/components/ui/Chip';
 
 interface OtherPlayerProps {
   player: PublicPlayer;
   revealedCards?: CardType[];
-  onChipClick?: (chip: ChipType) => void;
+  onChipClick?: (chip: ChipType, grabInfo?: ChipGrabInfo) => void;
   clickableChipColor?: ChipColor;
 }
 
@@ -39,7 +39,11 @@ export function OtherPlayer({ player, revealedCards, onChipClick, clickableChipC
       )}
 
       <div className="flex justify-center">
-        <ChipStack chips={player.chips} onChipClick={onChipClick} clickableColor={clickableChipColor} />
+        <ChipStack
+          chips={player.chips}
+          onChipClick={onChipClick}
+          clickableColor={clickableChipColor}
+        />
       </div>
     </div>
   );

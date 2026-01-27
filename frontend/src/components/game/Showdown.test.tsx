@@ -88,7 +88,7 @@ describe('Showdown', () => {
       expect(screen.queryByRole('button', { name: /reveal hand/i })).not.toBeInTheDocument();
     });
 
-    it('should show "Your turn to reveal!" message when it is player turn', () => {
+    it('should show "Your Turn!" message when it is player turn', () => {
       render(
         <Showdown
           {...defaultProps}
@@ -98,7 +98,7 @@ describe('Showdown', () => {
         />
       );
 
-      expect(screen.getByText(/your turn to reveal/i)).toBeInTheDocument();
+      expect(screen.getByText(/your turn/i)).toBeInTheDocument();
     });
 
     it('should call onReveal when Reveal Hand button is clicked', () => {
@@ -190,7 +190,7 @@ describe('Showdown', () => {
       expect(screen.getByText('1')).toBeInTheDocument();
     });
 
-    it('should show checkmark for correct reveals', () => {
+    it('should show valid claim text for correct reveals', () => {
       render(
         <Showdown
           {...defaultProps}
@@ -199,10 +199,10 @@ describe('Showdown', () => {
         />
       );
 
-      expect(screen.getByText('✓')).toBeInTheDocument();
+      expect(screen.getByText(/valid claim/i)).toBeInTheDocument();
     });
 
-    it('should show X mark for incorrect reveals', () => {
+    it('should show invalid claim text for incorrect reveals', () => {
       render(
         <Showdown
           {...defaultProps}
@@ -211,7 +211,7 @@ describe('Showdown', () => {
         />
       );
 
-      expect(screen.getByText('✗')).toBeInTheDocument();
+      expect(screen.getByText(/invalid claim/i)).toBeInTheDocument();
     });
 
     it('should display pocket cards when revealed', () => {

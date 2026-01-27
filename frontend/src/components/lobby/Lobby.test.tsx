@@ -152,16 +152,16 @@ describe('Lobby', () => {
       expect(screen.queryByRole('button', { name: /start game/i })).not.toBeInTheDocument();
     });
 
-    it('should disable Start Game button with fewer than 3 players', () => {
-      setupStoreState(createRoom(2), 'player_1');
+    it('should disable Start Game button with fewer than 2 players', () => {
+      setupStoreState(createRoom(1), 'player_1');
       render(<Lobby />);
 
       const button = screen.getByRole('button', { name: /need 1 more/i });
       expect(button).toBeDisabled();
     });
 
-    it('should enable Start Game button with 3 or more players', () => {
-      setupStoreState(createRoom(3), 'player_1');
+    it('should enable Start Game button with 2 or more players', () => {
+      setupStoreState(createRoom(2), 'player_1');
       render(<Lobby />);
 
       const button = screen.getByRole('button', { name: /start game/i });
@@ -267,7 +267,7 @@ describe('Lobby', () => {
       setupStoreState(mockRoom, 'player_1');
       render(<Lobby />);
 
-      expect(screen.getByText(/minimum 3 players/i)).toBeInTheDocument();
+      expect(screen.getByText(/minimum 2 players/i)).toBeInTheDocument();
     });
   });
 });

@@ -1,13 +1,20 @@
 'use client';
 
-import { Chip as ChipType, ChipColor, CHIP_COLOR_STYLES } from '@/types';
+import { useRef, useCallback } from 'react';
+import { Chip as ChipType, ChipColor } from '@/types';
 import { Chip } from '@/components/ui/Chip';
+
+export interface ChipGrabEvent {
+  chipId: string;
+  chip: ChipType;
+  sourceRect: DOMRect;
+}
 
 interface ChipSelectorProps {
   availableChips: ChipType[];
   currentColor: ChipColor;
   myChip?: ChipType;
-  onTakeChip: (chipId: string) => void;
+  onTakeChip: (chipId: string, grabEvent?: ChipGrabEvent) => void;
   onReturnChip: (chipId: string) => void;
   disabled?: boolean;
 }
@@ -20,6 +27,8 @@ export function ChipSelector({
   onReturnChip,
   disabled,
 }: ChipSelectorProps) {
+  const chipRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+
   const currentChips = availableChips
     .filter(c => c.color === currentColor)
     .sort((a, b) => a.stars - b.stars);
@@ -30,6 +39,24 @@ export function ChipSelector({
     orange: 'Orange',
     red: 'Red',
   };
+
+  const handleChipClick = useCallback((chip: ChipType) => {
+    const element = chipRefs.current.get(chip.id);
+    if (element) {
+      const rect = element.getBoundingClientRect();
+      onTakeChip(chip.id, { chipId: chip.id, chip, sourceRect: rect });
+    } else {
+      onTakeChip(chip.id);
+    }
+  }, [onTakeChip]);
+
+  const setChipRef = useCallback((chipId: string) => (el: HTMLButtonElement | null) => {
+    if (el) {
+      chipRefs.current.set(chipId, el);
+    } else {
+      chipRefs.current.delete(chipId);
+    }
+  }, []);
 
   return (
     <div className="bg-gray-800/80 rounded-lg p-4">
@@ -42,9 +69,10 @@ export function ChipSelector({
           <Chip
             key={chip.id}
             chip={chip}
-            onClick={() => onTakeChip(chip.id)}
+            onClick={() => handleChipClick(chip)}
             disabled={disabled || !!myChip}
             size="lg"
+            chipRef={setChipRef(chip.id)}
           />
         ))}
         {!myChip && currentChips.length === 0 && (

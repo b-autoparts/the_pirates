@@ -1,18 +1,21 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useGameStore } from '@/stores/gameStore';
 import { getSocket } from '@/lib/socket';
 import { VaultAlarmTracker } from './VaultAlarmTracker';
 import { CommunityCards } from './CommunityCards';
 import { PlayerHand } from './PlayerHand';
 import { OtherPlayer } from './OtherPlayer';
-import { ChipSelector } from './ChipSelector';
+import { ChipSelector, ChipGrabEvent } from './ChipSelector';
 import { Showdown } from './Showdown';
 import { HandRankingsModal } from './HandRankingsModal';
+import { FlyingChip, useFlyingChip } from './FlyingChip';
+import { PokerTableFixed } from './PokerTable';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { ChipColor, ROUND_NAMES, Card, Chip as ChipType } from '@/types';
+import { ChipGrabInfo } from '@/components/ui/Chip';
 
 const ROUND_CHIP_COLORS: Record<string, ChipColor> = {
   pre_flop: 'white',
@@ -29,18 +32,44 @@ export function GameBoard() {
   const [chipNotification, setChipNotification] = useState<string | null>(null);
   const socket = getSocket();
 
-  const handleTakeChip = useCallback((chipId: string) => {
+  // Flying chip animation
+  const { flyingChip, landingChipId, startFlyingChip, handleFlyingComplete } = useFlyingChip();
+  const playerChipAreaRef = useRef<HTMLDivElement>(null);
+
+  const handleTakeChip = useCallback((chipId: string, grabEvent?: ChipGrabEvent) => {
+    // Start flying animation if we have position data
+    if (grabEvent && playerChipAreaRef.current) {
+      const destRect = playerChipAreaRef.current.getBoundingClientRect();
+      startFlyingChip({
+        chip: grabEvent.chip,
+        startX: grabEvent.sourceRect.left,
+        startY: grabEvent.sourceRect.top,
+        endX: destRect.left + destRect.width / 2 - 24, // Center the chip (48px / 2 = 24)
+        endY: destRect.top + destRect.height / 2 - 24,
+      });
+    }
     socket.emit('game:takeChip', { chipId });
-  }, [socket]);
+  }, [socket, startFlyingChip]);
 
   const handleReturnChip = useCallback((chipId: string) => {
     socket.emit('game:returnChip', { chipId });
   }, [socket]);
 
-  const handleOtherPlayerChipClick = useCallback((chip: ChipType) => {
+  const handleOtherPlayerChipClick = useCallback((chip: ChipType, grabInfo?: ChipGrabInfo) => {
+    // Start flying animation if we have position data
+    if (grabInfo && playerChipAreaRef.current) {
+      const destRect = playerChipAreaRef.current.getBoundingClientRect();
+      startFlyingChip({
+        chip: grabInfo.chip,
+        startX: grabInfo.sourceRect.left,
+        startY: grabInfo.sourceRect.top,
+        endX: destRect.left + destRect.width / 2 - 16, // Center for small chip (32px / 2 = 16)
+        endY: destRect.top + destRect.height / 2 - 16,
+      });
+    }
     // Take chip from another player
     socket.emit('game:takeChip', { chipId: chip.id });
-  }, [socket]);
+  }, [socket, startFlyingChip]);
 
   const handleRevealHand = useCallback(() => {
     socket.emit('game:revealHand');
@@ -137,24 +166,6 @@ export function GameBoard() {
         </div>
       </div>
 
-      {/* Other Players */}
-      <div className="flex justify-center gap-4 mb-6 flex-wrap">
-        {otherPlayers.map((player) => (
-          <OtherPlayer
-            key={player.id}
-            player={player}
-            revealedCards={revealedPocketCards.get(player.id)}
-            onChipClick={
-              // Only allow taking chips if not in showdown and player doesn't have one of that color
-              gameState.currentRound !== 'showdown' && !myCurrentChip
-                ? handleOtherPlayerChipClick
-                : undefined
-            }
-            clickableChipColor={currentChipColor}
-          />
-        ))}
-      </div>
-
       {/* Game Area */}
       {gameState.currentRound === 'showdown' ? (
         <Showdown
@@ -167,24 +178,43 @@ export function GameBoard() {
           revealedPocketCards={revealedPocketCards}
         />
       ) : (
-        <div className="max-w-4xl mx-auto">
-          {/* Community Cards */}
-          <div className="mb-6">
-            <h3 className="text-gray-400 text-sm mb-2 text-center">Community Cards</h3>
-            <CommunityCards cards={gameState.communityCards} />
-          </div>
+        <PokerTableFixed
+          players={gameState.players.map((player) => ({
+            id: player.id,
+            element: (
+              <OtherPlayer
+                key={player.id}
+                player={player}
+                revealedCards={revealedPocketCards.get(player.id)}
+                onChipClick={
+                  // Only allow taking chips if not in showdown and player doesn't have one of that color
+                  gameState.currentRound !== 'showdown' && !myCurrentChip
+                    ? handleOtherPlayerChipClick
+                    : undefined
+                }
+                clickableChipColor={currentChipColor}
+              />
+            ),
+          }))}
+          currentPlayerId={playerId}
+          centerContent={
+            <div className="flex flex-col items-center gap-4">
+              {/* Community Cards */}
+              <div>
+                <CommunityCards cards={gameState.communityCards} />
+              </div>
 
-          {/* Chip Selector */}
-          <div className="mb-6">
-            <ChipSelector
-              availableChips={gameState.availableChips}
-              currentColor={currentChipColor}
-              myChip={myCurrentChip}
-              onTakeChip={handleTakeChip}
-              onReturnChip={handleReturnChip}
-            />
-          </div>
-        </div>
+              {/* Chip Selector */}
+              <ChipSelector
+                availableChips={gameState.availableChips}
+                currentColor={currentChipColor}
+                myChip={myCurrentChip}
+                onTakeChip={handleTakeChip}
+                onReturnChip={handleReturnChip}
+              />
+            </div>
+          }
+        />
       )}
 
       {/* Current Player Hand */}
@@ -192,18 +222,30 @@ export function GameBoard() {
         <div className="flex justify-center items-end gap-4">
           <div className="flex flex-col items-center">
             {/* Your Chip - on top of cards */}
-            {myCurrentChip && gameState.currentRound !== 'showdown' && (
-              <div className="bg-gray-800/90 rounded-lg p-2 border border-gray-600 mb-2 flex items-center gap-2">
-                <span className="text-gray-400 text-xs">Your Chip:</span>
-                <Chip
-                  chip={myCurrentChip}
-                  onClick={() => handleReturnChip(myCurrentChip.id)}
-                  size="md"
-                  selected
-                />
-                <span className="text-gray-500 text-xs">(click to return)</span>
-              </div>
-            )}
+            <div
+              ref={playerChipAreaRef}
+              className={`
+                bg-gray-800/90 rounded-lg p-2 border border-gray-600 mb-2
+                flex items-center gap-2 min-h-[56px] min-w-[140px]
+                ${!myCurrentChip && gameState.currentRound !== 'showdown' ? 'border-dashed border-green-500/50' : ''}
+              `}
+            >
+              {myCurrentChip && gameState.currentRound !== 'showdown' ? (
+                <>
+                  <span className="text-gray-400 text-xs">Your Chip:</span>
+                  <Chip
+                    chip={myCurrentChip}
+                    onClick={() => handleReturnChip(myCurrentChip.id)}
+                    size="md"
+                    selected
+                    landing={landingChipId === myCurrentChip.id}
+                  />
+                  <span className="text-gray-500 text-xs">(click to return)</span>
+                </>
+              ) : gameState.currentRound !== 'showdown' ? (
+                <span className="text-green-500/70 text-xs w-full text-center">Select a chip above</span>
+              ) : null}
+            </div>
             <PlayerHand
               cards={gameState.myPocketCards}
               chips={currentPlayer?.chips || []}
@@ -236,6 +278,11 @@ export function GameBoard() {
         isOpen={showHandRankings}
         onClose={() => setShowHandRankings(false)}
       />
+
+      {/* Flying Chip Animation */}
+      {flyingChip && (
+        <FlyingChip data={flyingChip} onComplete={handleFlyingComplete} />
+      )}
 
       {/* Game End / Heist End Controls */}
       {(gameEnded || heistEnded) && (

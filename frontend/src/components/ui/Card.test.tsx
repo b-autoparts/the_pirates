@@ -68,28 +68,33 @@ describe('Card', () => {
       const card: CardType = { suit: 'hearts', value: 5, id: 'h5' };
       render(<Card card={card} />);
 
-      expect(screen.getByText('♥')).toBeInTheDocument();
+      // Suit appears multiple times (corners + center)
+      const suitElements = screen.getAllByText('♥');
+      expect(suitElements.length).toBeGreaterThan(0);
     });
 
     it('should display suit symbol for diamonds', () => {
       const card: CardType = { suit: 'diamonds', value: 5, id: 'd5' };
       render(<Card card={card} />);
 
-      expect(screen.getByText('♦')).toBeInTheDocument();
+      const suitElements = screen.getAllByText('♦');
+      expect(suitElements.length).toBeGreaterThan(0);
     });
 
     it('should display suit symbol for clubs', () => {
       const card: CardType = { suit: 'clubs', value: 5, id: 'c5' };
       render(<Card card={card} />);
 
-      expect(screen.getByText('♣')).toBeInTheDocument();
+      const suitElements = screen.getAllByText('♣');
+      expect(suitElements.length).toBeGreaterThan(0);
     });
 
     it('should display suit symbol for spades', () => {
       const card: CardType = { suit: 'spades', value: 5, id: 's5' };
       render(<Card card={card} />);
 
-      expect(screen.getByText('♠')).toBeInTheDocument();
+      const suitElements = screen.getAllByText('♠');
+      expect(suitElements.length).toBeGreaterThan(0);
     });
   });
 

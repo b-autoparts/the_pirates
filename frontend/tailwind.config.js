@@ -14,6 +14,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-oswald)', 'system-ui', 'sans-serif'],
+      },
       colors: {
         'chip-white': '#f5f5f5',
         'chip-yellow': '#fbbf24',
@@ -24,6 +28,92 @@ module.exports = {
         'felt-green': '#166534',
         'card-red': '#dc2626',
         'card-black': '#1f2937',
+        primary: {
+          50: '#f0fdf4',
+          100: '#dcfce7',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#22c55e',
+          600: '#16a34a',
+          700: '#15803d',
+          800: '#166534',
+          900: '#14532d',
+          950: '#052e16',
+        },
+        surface: {
+          50: '#f8fafc',
+          100: '#f1f5f9',
+          200: '#e2e8f0',
+          300: '#cbd5e1',
+          400: '#94a3b8',
+          500: '#64748b',
+          600: '#475569',
+          700: '#334155',
+          800: '#1e293b',
+          900: '#0f172a',
+          950: '#020617',
+        },
+      },
+      animation: {
+        'deal-card': 'dealCard 0.3s ease-out',
+        'chip-bounce': 'chipBounce 0.3s ease-in-out',
+        'fade-in': 'fadeIn 0.2s ease-out',
+        'slide-up': 'slideUp 0.3s ease-out',
+        'toast-enter': 'toastEnter 0.3s ease-out',
+        'toast-exit': 'toastExit 0.2s ease-in forwards',
+        'chip-grab': 'chipGrab 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+        'chip-land': 'chipLand 0.2s ease-out',
+        'pulse-glow': 'pulseGlow 1.5s ease-in-out infinite',
+      },
+      keyframes: {
+        dealCard: {
+          from: { transform: 'translateY(-100px) rotate(10deg)', opacity: '0' },
+          to: { transform: 'translateY(0) rotate(0)', opacity: '1' },
+        },
+        chipBounce: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-5px)' },
+        },
+        chipGrab: {
+          '0%': { transform: 'scale(1)', opacity: '1' },
+          '15%': { transform: 'scale(1.3)', opacity: '1' },
+          '100%': { transform: 'scale(1) translate(var(--fly-x), var(--fly-y))', opacity: '1' },
+        },
+        chipLand: {
+          '0%': { transform: 'scale(1.1)', opacity: '1' },
+          '50%': { transform: 'scale(0.9)', opacity: '1' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+        pulseGlow: {
+          '0%, 100%': { boxShadow: '0 0 5px rgba(34, 197, 94, 0.5)' },
+          '50%': { boxShadow: '0 0 20px rgba(34, 197, 94, 0.8)' },
+        },
+        fadeIn: {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        slideUp: {
+          from: { transform: 'translateY(10px)', opacity: '0' },
+          to: { transform: 'translateY(0)', opacity: '1' },
+        },
+        toastEnter: {
+          from: { transform: 'translateX(100%)', opacity: '0' },
+          to: { transform: 'translateX(0)', opacity: '1' },
+        },
+        toastExit: {
+          from: { transform: 'translateX(0)', opacity: '1' },
+          to: { transform: 'translateX(100%)', opacity: '0' },
+        },
+      },
+      boxShadow: {
+        button: '0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+        'button-hover': '0 4px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15)',
+        card: '0 4px 6px rgba(0, 0, 0, 0.3)',
+        chip: '0 3px 6px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.25)',
+        'glow-green': '0 0 20px rgba(34, 197, 94, 0.5)',
+        'glow-red': '0 0 20px rgba(239, 68, 68, 0.5)',
+        'glow-gold': '0 0 20px rgba(252, 211, 77, 0.5)',
       },
     },
   },

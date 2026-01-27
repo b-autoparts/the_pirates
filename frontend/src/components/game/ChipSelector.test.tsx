@@ -150,7 +150,9 @@ describe('ChipSelector', () => {
       );
 
       fireEvent.click(screen.getByText('2'));
-      expect(mockOnTakeChip).toHaveBeenCalledWith('white_2');
+      expect(mockOnTakeChip).toHaveBeenCalledTimes(1);
+      // First arg is chipId, second is optional grabEvent with position data
+      expect(mockOnTakeChip.mock.calls[0][0]).toBe('white_2');
     });
 
     it('should disable all chips when player already has a chip of current color', () => {

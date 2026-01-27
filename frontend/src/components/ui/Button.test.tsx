@@ -2,6 +2,17 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { Button } from './Button';
 
 describe('Button', () => {
+  describe('component export', () => {
+    it('should be a valid React component (function)', () => {
+      expect(typeof Button).toBe('function');
+    });
+
+    it('should be importable and renderable', () => {
+      // This test catches "Component is not a function" errors
+      expect(() => render(<Button>Test</Button>)).not.toThrow();
+    });
+  });
+
   describe('rendering', () => {
     it('should render children text', () => {
       render(<Button>Click me</Button>);

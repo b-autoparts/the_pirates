@@ -155,7 +155,9 @@ describe('ChipStack', () => {
 
       // Click the first chip (white with star 1)
       fireEvent.click(screen.getByText('1'));
-      expect(handleChipClick).toHaveBeenCalledWith(mockChips[1]); // white_1 chip
+      // First arg should be the chip, second is optional grabInfo
+      expect(handleChipClick).toHaveBeenCalledTimes(1);
+      expect(handleChipClick.mock.calls[0][0]).toEqual(mockChips[1]); // white_1 chip
     });
 
     it('should only make clickable the chips matching clickableColor', () => {
@@ -171,6 +173,7 @@ describe('ChipStack', () => {
       // Click the white chip - should work
       fireEvent.click(screen.getByText('1'));
       expect(handleChipClick).toHaveBeenCalledTimes(1);
+      expect(handleChipClick.mock.calls[0][0]).toEqual(mockChips[1]); // white_1 chip
 
       // Other chips should be disabled
       const yellowButton = screen.getByText('3').closest('button');

@@ -248,9 +248,9 @@ describe('roomManager', () => {
       }
     });
 
-    it('should return error with fewer than 3 players', () => {
+    it('should return error with fewer than 2 players', () => {
       const { room } = roomManager.createRoom('Host');
-      roomManager.joinRoom(room.code, 'P2');
+      // Only 1 player (the host), need at least 2
 
       const result = roomManager.startGame(room.code);
 
