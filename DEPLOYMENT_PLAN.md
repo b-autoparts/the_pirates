@@ -78,10 +78,10 @@ Deploy your cooperative poker game for worldwide play with friends.
 
 4. Go to **Settings** → **Networking** → **Generate Domain**
 5. **Copy your backend URL**: `https://your-backend.up.railway.app` (you'll need this for Phase 2)
-
+<!-- thepirates-production.up.railway.app -->
 #### 1.4 Verify Backend
 ```bash
-curl https://your-backend.up.railway.app/health
+curl https://thepirates-production.up.railway.app/health
 ```
 Should return: `{"status":"ok","timestamp":"..."}`
 

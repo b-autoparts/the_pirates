@@ -288,6 +288,13 @@ describe('gameEngine', () => {
 
       expect(updated.players[0].chips).toHaveLength(1);
     });
+
+    it('should return unchanged game if player does not exist', () => {
+      const chipId = game.players[0].chips[0].id;
+      const updated = returnChip(game, 'nonexistent_player', chipId);
+
+      expect(updated).toEqual(game);
+    });
   });
 
   describe('allPlayersHaveChips', () => {
@@ -359,12 +366,21 @@ describe('gameEngine', () => {
     });
 
     it('should compare hands with previous reveals', () => {
-      // Give player 0 a better hand
+      // Set fixed community cards that don't help either player
+      game.communityCards = [
+        { suit: 'clubs', value: 5, id: 'c5' },
+        { suit: 'spades', value: 7, id: 's7' },
+        { suit: 'clubs', value: 9, id: 'c9' },
+        { suit: 'spades', value: 10, id: 's10' },
+        { suit: 'clubs', value: 12, id: 'c12' }
+      ];
+
+      // Give player 0 a better hand (pair of aces)
       game.players[0].pocketCards = [
         { suit: 'hearts', value: 14, id: 'h14' },
         { suit: 'diamonds', value: 14, id: 'd14' }
       ];
-      // Give player 1 a worse hand
+      // Give player 1 a worse hand (high card only)
       game.players[1].pocketCards = [
         { suit: 'hearts', value: 2, id: 'h2' },
         { suit: 'diamonds', value: 3, id: 'd3' }
@@ -375,6 +391,23 @@ describe('gameEngine', () => {
 
       // Player 1's hand should be marked as incorrect (weaker than player 0)
       expect(revealed.showdownResults[1].isCorrect).toBe(false);
+    });
+
+    it('should return unchanged game if player does not exist', () => {
+      const revealed = revealPlayerHand(game, 'nonexistent_player');
+
+      expect(revealed).toEqual(game);
+      expect(revealed.showdownResults).toHaveLength(0);
+    });
+
+    it('should use 0 stars when player has no red chip', () => {
+      // Remove red chip from player_0
+      game.players[0].chips = [];
+
+      const revealed = revealPlayerHand(game, 'player_0');
+
+      expect(revealed.showdownResults).toHaveLength(1);
+      expect(revealed.showdownResults[0].chipStars).toBe(0);
     });
   });
 

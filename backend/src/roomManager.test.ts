@@ -460,6 +460,51 @@ describe('roomManager', () => {
         expect(cleaned).toBe(0);
         expect(roomManager.getRoom(room.code)).toBeDefined();
       });
+
+      it('should clean up rooms that have been disconnected long enough', () => {
+        const { room, player } = roomManager.createRoom('Host');
+        const roomCode = room.code;
+
+        // Disconnect the player
+        roomManager.setPlayerConnected(player.id, false);
+
+        // Mock Date.now to simulate time passing (31+ minutes, STALE_ROOM_TIMEOUT is 30 min)
+        const originalDateNow = Date.now;
+        Date.now = jest.fn(() => originalDateNow() + 31 * 60 * 1000);
+
+        try {
+          const cleaned = roomManager.cleanupStaleRooms();
+
+          expect(cleaned).toBe(1);
+          expect(roomManager.getRoom(roomCode)).toBeUndefined();
+        } finally {
+          Date.now = originalDateNow;
+        }
+      });
+
+      it('should clean up player references when cleaning stale rooms', () => {
+        const { room, player } = roomManager.createRoom('Host');
+        const joinResult = roomManager.joinRoom(room.code, 'Player2');
+
+        if (!('error' in joinResult)) {
+          // Disconnect both players
+          roomManager.setPlayerConnected(player.id, false);
+          roomManager.setPlayerConnected(joinResult.player.id, false);
+
+          const originalDateNow = Date.now;
+          Date.now = jest.fn(() => originalDateNow() + 31 * 60 * 1000);
+
+          try {
+            const initialPlayerCount = roomManager.getPlayerCount();
+            roomManager.cleanupStaleRooms();
+
+            // Players should be cleaned up too
+            expect(roomManager.getPlayerCount()).toBeLessThan(initialPlayerCount);
+          } finally {
+            Date.now = originalDateNow;
+          }
+        }
+      });
     });
 
     describe('cleanupOldRooms', () => {
@@ -470,6 +515,41 @@ describe('roomManager', () => {
 
         expect(cleaned).toBe(0);
         expect(roomManager.getRoom(room.code)).toBeDefined();
+      });
+
+      it('should clean up rooms older than max age', () => {
+        const { room, player } = roomManager.createRoom('Host');
+        const roomCode = room.code;
+
+        // Mock Date.now to simulate time passing (25+ hours)
+        const originalDateNow = Date.now;
+        Date.now = jest.fn(() => originalDateNow() + 26 * 60 * 60 * 1000);
+
+        try {
+          const cleaned = roomManager.cleanupOldRooms();
+
+          expect(cleaned).toBe(1);
+          expect(roomManager.getRoom(roomCode)).toBeUndefined();
+        } finally {
+          Date.now = originalDateNow;
+        }
+      });
+
+      it('should clean up player references when cleaning old rooms', () => {
+        const { room } = roomManager.createRoom('Host');
+        roomManager.joinRoom(room.code, 'Player2');
+
+        const originalDateNow = Date.now;
+        Date.now = jest.fn(() => originalDateNow() + 26 * 60 * 60 * 1000);
+
+        try {
+          const initialPlayerCount = roomManager.getPlayerCount();
+          roomManager.cleanupOldRooms();
+
+          expect(roomManager.getPlayerCount()).toBeLessThan(initialPlayerCount);
+        } finally {
+          Date.now = originalDateNow;
+        }
       });
     });
 

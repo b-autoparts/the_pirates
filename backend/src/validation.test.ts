@@ -412,6 +412,49 @@ describe('RateLimiter', () => {
       expect(rateLimiter.getCount(specialId)).toBe(1);
     });
   });
+
+  describe('cleanup interval', () => {
+    it('should clean up expired entries when cleanup runs', async () => {
+      // Create rate limiter with very short window (50ms)
+      const shortLimiter = new RateLimiter(50, 10);
+      const socketId = 'test_socket';
+
+      // Make a request
+      shortLimiter.check(socketId);
+      expect(shortLimiter.getCount(socketId)).toBe(1);
+
+      // Wait for the entry to expire
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Start cleanup with short interval
+      shortLimiter.startCleanup(10);
+
+      // Wait for cleanup to run
+      await new Promise(resolve => setTimeout(resolve, 50));
+
+      // Entry should be cleaned up
+      expect(shortLimiter.getCount(socketId)).toBe(0);
+
+      shortLimiter.stopCleanup();
+    });
+
+    it('should not start multiple cleanup intervals', () => {
+      const limiter = new RateLimiter(1000, 10);
+
+      limiter.startCleanup(1000);
+      limiter.startCleanup(1000); // Second call should be ignored
+
+      limiter.stopCleanup();
+    });
+
+    it('should handle stopCleanup when no cleanup is running', () => {
+      const limiter = new RateLimiter(1000, 10);
+
+      // Should not throw
+      limiter.stopCleanup();
+      limiter.stopCleanup();
+    });
+  });
 });
 
 describe('Security Integration', () => {

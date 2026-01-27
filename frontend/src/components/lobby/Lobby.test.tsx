@@ -241,6 +241,46 @@ describe('Lobby', () => {
       fireEvent.click(screen.getByRole('button', { name: /copy code/i }));
       expect(mockWriteText).toHaveBeenCalledWith('ABC123');
     });
+
+    it('should use fallback copy when clipboard API fails', async () => {
+      // Mock clipboard API to reject
+      const mockWriteText = jest.fn().mockRejectedValue(new Error('clipboard failed'));
+      Object.assign(navigator, {
+        clipboard: {
+          writeText: mockWriteText,
+        },
+      });
+
+      const mockExecCommand = jest.fn();
+      document.execCommand = mockExecCommand;
+
+      setupStoreState(mockRoom, 'player_1');
+      render(<Lobby />);
+
+      fireEvent.click(screen.getByRole('button', { name: /copy code/i }));
+
+      // Wait for async rejection to trigger fallback
+      await new Promise(resolve => setTimeout(resolve, 10));
+
+      expect(mockExecCommand).toHaveBeenCalledWith('copy');
+    });
+
+    it('should use fallback copy when clipboard API unavailable', () => {
+      // Remove clipboard API
+      Object.assign(navigator, {
+        clipboard: undefined,
+      });
+
+      const mockExecCommand = jest.fn();
+      document.execCommand = mockExecCommand;
+
+      setupStoreState(mockRoom, 'player_1');
+      render(<Lobby />);
+
+      fireEvent.click(screen.getByRole('button', { name: /copy code/i }));
+
+      expect(mockExecCommand).toHaveBeenCalledWith('copy');
+    });
   });
 
   describe('info text', () => {

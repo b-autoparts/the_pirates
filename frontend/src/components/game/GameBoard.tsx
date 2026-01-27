@@ -218,8 +218,8 @@ export function GameBoard() {
       )}
 
       {/* Current Player Hand */}
-      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent pt-8 pb-4 z-40">
-        <div className="flex justify-center items-end gap-4">
+      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent pt-8 pb-4 z-40 pointer-events-none">
+        <div className="flex justify-center items-end gap-4 pointer-events-auto">
           <div className="flex flex-col items-center">
             {/* Your Chip - on top of cards */}
             <div

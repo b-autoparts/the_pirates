@@ -249,6 +249,15 @@ describe('socketHandlers', () => {
 
       expect(mockIo.to).not.toHaveBeenCalled();
     });
+
+    it('should emit error for invalid game mode', () => {
+      eventHandlers['room:setGameMode']({ gameMode: 'invalid_mode' });
+
+      expect(mockSocket.emit).toHaveBeenCalledWith('room:error', {
+        message: 'Invalid game mode',
+      });
+      expect(mockRoomManager.setGameMode).not.toHaveBeenCalled();
+    });
   });
 
   describe('game:start', () => {
@@ -382,6 +391,15 @@ describe('socketHandlers', () => {
 
       expect(mockIo.to).not.toHaveBeenCalled();
     });
+
+    it('should emit error for invalid chip id', () => {
+      eventHandlers['game:takeChip']({ chipId: 'invalid-chip!' });
+
+      expect(mockSocket.emit).toHaveBeenCalledWith('game:error', {
+        message: 'Invalid chip',
+      });
+      expect(mockGameEngine.takeChip).not.toHaveBeenCalled();
+    });
   });
 
   describe('game:returnChip', () => {
@@ -413,6 +431,15 @@ describe('socketHandlers', () => {
 
       expect(mockGameEngine.returnChip).toHaveBeenCalled();
       expect(mockIo.to).toHaveBeenCalledWith('ABC123');
+    });
+
+    it('should emit error for invalid chip id', () => {
+      eventHandlers['game:returnChip']({ chipId: 'invalid-chip!' });
+
+      expect(mockSocket.emit).toHaveBeenCalledWith('game:error', {
+        message: 'Invalid chip',
+      });
+      expect(mockGameEngine.returnChip).not.toHaveBeenCalled();
     });
   });
 
@@ -593,6 +620,66 @@ describe('socketHandlers', () => {
       eventHandlers['game:returnToLobby']();
 
       expect(mockIo.to).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('input validation', () => {
+    describe('room:create with invalid input', () => {
+      it('should emit error for empty player name', () => {
+        eventHandlers['room:create']({ playerName: '' });
+
+        expect(mockSocket.emit).toHaveBeenCalledWith('room:error', {
+          message: 'Invalid player name',
+        });
+        expect(mockRoomManager.createRoom).not.toHaveBeenCalled();
+      });
+
+      it('should emit error for player name with only special characters', () => {
+        eventHandlers['room:create']({ playerName: '!!@@##' });
+
+        expect(mockSocket.emit).toHaveBeenCalledWith('room:error', {
+          message: 'Invalid player name',
+        });
+        expect(mockRoomManager.createRoom).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('room:join with invalid input', () => {
+      it('should emit error for invalid room code format', () => {
+        eventHandlers['room:join']({ roomCode: 'INVALID', playerName: 'Player' });
+
+        expect(mockSocket.emit).toHaveBeenCalledWith('room:error', {
+          message: 'Invalid room code',
+        });
+        expect(mockRoomManager.joinRoom).not.toHaveBeenCalled();
+      });
+
+      it('should emit error for empty room code', () => {
+        eventHandlers['room:join']({ roomCode: '', playerName: 'Player' });
+
+        expect(mockSocket.emit).toHaveBeenCalledWith('room:error', {
+          message: 'Invalid room code',
+        });
+        expect(mockRoomManager.joinRoom).not.toHaveBeenCalled();
+      });
+
+      it('should emit error for empty player name when joining', () => {
+        eventHandlers['room:join']({ roomCode: 'ABC123', playerName: '' });
+
+        expect(mockSocket.emit).toHaveBeenCalledWith('room:error', {
+          message: 'Invalid player name',
+        });
+        expect(mockRoomManager.joinRoom).not.toHaveBeenCalled();
+      });
+
+      it('should emit error for player name with only special characters when joining', () => {
+        eventHandlers['room:join']({ roomCode: 'ABC123', playerName: '###' });
+
+        expect(mockSocket.emit).toHaveBeenCalledWith('room:error', {
+          message: 'Invalid player name',
+        });
+        expect(mockRoomManager.joinRoom).not.toHaveBeenCalled();
+      });
     });
   });
 
