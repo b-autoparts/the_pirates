@@ -142,24 +142,25 @@ export function GameBoard() {
   const heistEnded = gameState.status === 'heist_success' || gameState.status === 'heist_failed';
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-900 to-green-950 p-4 pb-40 overflow-auto">
+    <div className="min-h-screen bg-gradient-to-b from-green-900 to-green-950 p-2 sm:p-4 pb-48 sm:pb-40 overflow-auto">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3 sm:mb-6">
         <VaultAlarmTracker
           vaultsOpened={gameState.vaultsOpened}
           alarmsTriggered={gameState.alarmsTriggered}
           currentHeist={gameState.currentHeist}
         />
-        <div className="flex items-center gap-2">
-          <div className="bg-gray-800/80 px-4 py-2 rounded-lg">
-            <span className="text-white font-semibold">
+        <div className="flex items-center gap-2 self-end sm:self-auto">
+          <div className="bg-gray-800/80 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg">
+            <span className="text-white font-semibold text-sm sm:text-base">
               {ROUND_NAMES[gameState.currentRound]}
             </span>
           </div>
           <button
             onClick={() => setShowHandRankings(true)}
-            className="bg-gray-800/90 hover:bg-gray-700 text-white rounded-full w-10 h-10 flex items-center justify-center border border-gray-600 text-lg font-bold"
+            className="bg-gray-800/90 hover:bg-gray-700 text-white rounded-full w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center border border-gray-600 text-base sm:text-lg font-bold"
             title="View hand rankings"
+            aria-label="View hand rankings"
           >
             ?
           </button>
@@ -218,32 +219,32 @@ export function GameBoard() {
       )}
 
       {/* Current Player Hand */}
-      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent pt-8 pb-4 z-40 pointer-events-none">
-        <div className="flex justify-center items-end gap-4 pointer-events-auto">
-          <div className="flex flex-col items-center">
+      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent pt-4 sm:pt-8 pb-2 sm:pb-4 z-40 pointer-events-none">
+        <div className="flex justify-center items-end gap-2 sm:gap-4 pointer-events-auto px-2">
+          <div className="flex flex-col items-center min-w-0">
             {/* Your Chip - on top of cards */}
             <div
               ref={playerChipAreaRef}
               className={`
-                bg-gray-800/90 rounded-lg p-2 border border-gray-600 mb-2
-                flex items-center gap-2 min-h-[56px] min-w-[140px]
+                bg-gray-800/90 rounded-lg p-1.5 sm:p-2 border border-gray-600 mb-1 sm:mb-2
+                flex items-center gap-1.5 sm:gap-2 min-h-[44px] sm:min-h-[56px] min-w-[120px] sm:min-w-[140px]
                 ${!myCurrentChip && gameState.currentRound !== 'showdown' ? 'border-dashed border-green-500/50' : ''}
               `}
             >
               {myCurrentChip && gameState.currentRound !== 'showdown' ? (
                 <>
-                  <span className="text-gray-400 text-xs">Your Chip:</span>
+                  <span className="text-gray-400 text-[10px] sm:text-xs hidden sm:inline">Your Chip:</span>
                   <Chip
                     chip={myCurrentChip}
                     onClick={() => handleReturnChip(myCurrentChip.id)}
-                    size="md"
+                    size="sm"
                     selected
                     landing={landingChipId === myCurrentChip.id}
                   />
-                  <span className="text-gray-500 text-xs">(click to return)</span>
+                  <span className="text-gray-500 text-[10px] sm:text-xs">(tap to return)</span>
                 </>
               ) : gameState.currentRound !== 'showdown' ? (
-                <span className="text-green-500/70 text-xs w-full text-center">Select a chip above</span>
+                <span className="text-green-500/70 text-[10px] sm:text-xs w-full text-center">Select a chip above</span>
               ) : null}
             </div>
             <PlayerHand
@@ -255,10 +256,10 @@ export function GameBoard() {
           </div>
           {/* Hand Strength Display - to the right of cards */}
           {gameState.myCurrentHand && gameState.currentRound !== 'showdown' && (
-            <div className="bg-gray-800/90 rounded-lg p-3 border border-gray-700">
-              <div className="text-gray-400 text-xs mb-1">Your Hand</div>
-              <div className="text-white font-bold">{gameState.myCurrentHand.rankName}</div>
-              <div className="text-yellow-400 text-sm">{gameState.myCurrentHand.description}</div>
+            <div className="bg-gray-800/90 rounded-lg p-2 sm:p-3 border border-gray-700 max-w-[120px] sm:max-w-none">
+              <div className="text-gray-400 text-[10px] sm:text-xs mb-0.5 sm:mb-1">Your Hand</div>
+              <div className="text-white font-bold text-xs sm:text-base">{gameState.myCurrentHand.rankName}</div>
+              <div className="text-yellow-400 text-[10px] sm:text-sm">{gameState.myCurrentHand.description}</div>
             </div>
           )}
         </div>
@@ -286,7 +287,7 @@ export function GameBoard() {
 
       {/* Game End / Heist End Controls - Inline element */}
       {(gameEnded || heistEnded) && (
-        <div className="max-w-5xl mx-auto px-4 mt-6 mb-32">
+        <div className="max-w-5xl mx-auto px-2 sm:px-4 mt-4 sm:mt-6 mb-32">
           <div className={`
             rounded-xl p-6 text-center animate-fade-in
             ${gameState.status === 'game_won' || gameState.status === 'heist_success'
@@ -319,16 +320,16 @@ export function GameBoard() {
               </>
             )}
             {gameState.status === 'heist_success' && (
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <svg className="w-8 h-8 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <svg className="w-6 h-6 sm:w-8 sm:h-8 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M5 4h14a2 2 0 012 2v2H3V6a2 2 0 012-2zm-2 6h18v8a2 2 0 01-2 2H5a2 2 0 01-2-2v-8zm7 2v2h4v-2h-4z" />
                   </svg>
                   <div className="text-left">
-                    <h2 className="text-xl font-display font-bold text-green-400">
+                    <h2 className="text-lg sm:text-xl font-display font-bold text-green-400">
                       Treasure Found!
                     </h2>
-                    <p className="text-gray-300 text-sm">
+                    <p className="text-gray-300 text-xs sm:text-sm">
                       Treasures: {gameState.vaultsOpened}/3 | Traps: {gameState.alarmsTriggered}/3
                     </p>
                   </div>
@@ -345,16 +346,16 @@ export function GameBoard() {
               </div>
             )}
             {gameState.status === 'heist_failed' && (
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <svg className="w-8 h-8 text-red-400" fill="currentColor" viewBox="0 0 24 24">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <svg className="w-6 h-6 sm:w-8 sm:h-8 text-red-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
                   </svg>
                   <div className="text-left">
-                    <h2 className="text-xl font-display font-bold text-red-400">
+                    <h2 className="text-lg sm:text-xl font-display font-bold text-red-400">
                       Trap Triggered!
                     </h2>
-                    <p className="text-gray-300 text-sm">
+                    <p className="text-gray-300 text-xs sm:text-sm">
                       Treasures: {gameState.vaultsOpened}/3 | Traps: {gameState.alarmsTriggered}/3
                     </p>
                   </div>

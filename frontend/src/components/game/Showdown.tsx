@@ -49,7 +49,7 @@ function RevealedHandCard({
   return (
     <div
       className={`
-        flex-shrink-0 w-40 rounded-xl p-3 border-2 animate-slide-up
+        flex-shrink-0 w-32 sm:w-40 rounded-xl p-2 sm:p-3 border-2 animate-slide-up
         ${result.isCorrect
           ? 'bg-gradient-to-b from-green-900/50 to-green-950/50 border-green-500'
           : 'bg-gradient-to-b from-red-900/50 to-red-950/50 border-red-500'
@@ -118,11 +118,11 @@ export function Showdown({
   const allRevealed = results.length === showdownOrder.length;
 
   return (
-    <div className="max-w-5xl mx-auto px-4">
+    <div className="max-w-5xl mx-auto px-2 sm:px-4">
       {/* Header */}
-      <div className="text-center mb-4">
-        <h2 className="text-3xl font-display font-bold text-white mb-1">SHOWDOWN</h2>
-        <p className="text-gray-400 text-sm">
+      <div className="text-center mb-3 sm:mb-4">
+        <h2 className="text-xl sm:text-3xl font-display font-bold text-white mb-1">SHOWDOWN</h2>
+        <p className="text-gray-400 text-xs sm:text-sm">
           Players reveal hands in chip order (lowest to highest)
         </p>
       </div>

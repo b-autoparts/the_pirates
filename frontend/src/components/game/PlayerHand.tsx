@@ -13,14 +13,17 @@ interface PlayerHandProps {
 
 export function PlayerHand({ cards, chips, playerName, isCurrentPlayer }: PlayerHandProps) {
   return (
-    <div className={`p-4 rounded-lg ${isCurrentPlayer ? 'bg-green-900/50 border-2 border-green-500' : 'bg-gray-800/50'}`}>
-      <div className="text-white font-semibold mb-2 text-center">
+    <div className={`p-2 sm:p-4 rounded-lg ${isCurrentPlayer ? 'bg-green-900/50 border-2 border-green-500' : 'bg-gray-800/50'}`}>
+      <div className="text-white font-semibold mb-1 sm:mb-2 text-center text-xs sm:text-base">
         {playerName} {isCurrentPlayer && '(You)'}
       </div>
 
-      <div className="flex gap-2 justify-center mb-3">
+      <div className="flex gap-1 sm:gap-2 justify-center mb-1.5 sm:mb-3">
         {cards.map((card) => (
-          <Card key={card.id} card={card} size="lg" />
+          <Card key={card.id} card={card} size="md" className="sm:hidden" />
+        ))}
+        {cards.map((card) => (
+          <Card key={`lg-${card.id}`} card={card} size="lg" className="hidden sm:flex" />
         ))}
       </div>
 

@@ -13,14 +13,14 @@ interface OtherPlayerProps {
 
 export function OtherPlayer({ player, revealedCards, onChipClick, clickableChipColor }: OtherPlayerProps) {
   return (
-    <div className={`p-3 rounded-lg bg-gray-800/70 min-w-[120px] ${!player.isConnected ? 'opacity-50' : ''}`}>
-      <div className="flex items-center gap-1 mb-2">
-        {player.isHost && <span className="text-yellow-400">&#9733;</span>}
-        <span className="text-white font-medium text-sm truncate">{player.name}</span>
-        {!player.isConnected && <span className="text-red-400 text-xs">(DC)</span>}
+    <div className={`p-2 sm:p-3 rounded-lg bg-gray-800/70 min-w-[100px] sm:min-w-[120px] ${!player.isConnected ? 'opacity-50' : ''}`}>
+      <div className="flex items-center gap-1 mb-1 sm:mb-2">
+        {player.isHost && <span className="text-yellow-400 text-xs sm:text-base">&#9733;</span>}
+        <span className="text-white font-medium text-xs sm:text-sm truncate max-w-[70px] sm:max-w-none">{player.name}</span>
+        {!player.isConnected && <span className="text-red-400 text-[10px] sm:text-xs">(DC)</span>}
       </div>
 
-      <div className="flex gap-1 justify-center mb-2">
+      <div className="flex gap-1 justify-center mb-1 sm:mb-2">
         {revealedCards ? (
           revealedCards.map((card) => (
             <Card key={card.id} card={card} size="sm" />
@@ -33,7 +33,7 @@ export function OtherPlayer({ player, revealedCards, onChipClick, clickableChipC
       </div>
 
       {player.revealedHand && (
-        <div className="text-center text-xs text-green-400 mb-1">
+        <div className="text-center text-[10px] sm:text-xs text-green-400 mb-1">
           {player.revealedHand.description}
         </div>
       )}
