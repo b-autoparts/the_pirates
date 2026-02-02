@@ -175,48 +175,83 @@ export function PokerTableFixed({
   const positions = getFixedPositions(count);
 
   return (
-    <div className="relative w-full aspect-[16/9] max-w-5xl mx-auto min-h-[300px]">
-      {/* Table felt background */}
-      <div className="absolute inset-x-4 inset-y-8 rounded-[50%] bg-gradient-to-br from-green-800 via-green-900 to-green-950 shadow-2xl border-8 border-amber-900/80 overflow-hidden">
-        {/* Inner felt border */}
-        <div className="absolute inset-3 rounded-[50%] border-2 border-green-700/40" />
+    <>
+      {/* Mobile layout: vertical stacked */}
+      <div className="md:hidden flex flex-col gap-3 px-1">
+        {/* Other players - horizontal scroll */}
+        {otherPlayers.length > 0 && (
+          <div className="flex gap-2 overflow-x-auto pb-2 snap-x snap-mandatory">
+            {otherPlayers.map((player) => (
+              <div key={player.id} className="flex-shrink-0 snap-start">
+                {player.element}
+              </div>
+            ))}
+          </div>
+        )}
 
-        {/* Table rail highlight */}
-        <div className="absolute inset-0 rounded-[50%] bg-gradient-to-b from-white/5 to-transparent" />
-
-        {/* Subtle felt texture pattern */}
-        <div className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
-            backgroundSize: '20px 20px'
-          }}
-        />
-      </div>
-
-      {/* Center content (community cards, chip selector) */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="z-10 pointer-events-auto">
-          {centerContent}
+        {/* Table felt with center content */}
+        <div className="relative rounded-3xl bg-gradient-to-br from-green-800 via-green-900 to-green-950 shadow-2xl border-4 border-amber-900/80 overflow-hidden p-4">
+          {/* Inner felt border */}
+          <div className="absolute inset-2 rounded-2xl border border-green-700/40 pointer-events-none" />
+          {/* Table rail highlight */}
+          <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+          {/* Felt texture */}
+          <div className="absolute inset-0 opacity-10 pointer-events-none"
+            style={{
+              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
+              backgroundSize: '20px 20px'
+            }}
+          />
+          <div className="relative z-10">
+            {centerContent}
+          </div>
         </div>
       </div>
 
-      {/* Other players positioned around the table */}
-      {otherPlayers.map((player, index) => {
-        const pos = positions[index] || { left: '50%', top: '50%' };
+      {/* Desktop layout: elliptical table with positioned players */}
+      <div className="hidden md:block relative w-full aspect-[16/9] max-w-5xl mx-auto min-h-[300px]">
+        {/* Table felt background */}
+        <div className="absolute inset-x-4 inset-y-8 rounded-[50%] bg-gradient-to-br from-green-800 via-green-900 to-green-950 shadow-2xl border-8 border-amber-900/80 overflow-hidden">
+          {/* Inner felt border */}
+          <div className="absolute inset-3 rounded-[50%] border-2 border-green-700/40" />
 
-        return (
-          <div
-            key={player.id}
-            className="absolute transform -translate-x-1/2 -translate-y-1/2 z-20 transition-all duration-300"
+          {/* Table rail highlight */}
+          <div className="absolute inset-0 rounded-[50%] bg-gradient-to-b from-white/5 to-transparent" />
+
+          {/* Subtle felt texture pattern */}
+          <div className="absolute inset-0 opacity-10"
             style={{
-              left: pos.left,
-              top: pos.top,
+              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
+              backgroundSize: '20px 20px'
             }}
-          >
-            {player.element}
+          />
+        </div>
+
+        {/* Center content (community cards, chip selector) */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="z-10 pointer-events-auto">
+            {centerContent}
           </div>
-        );
-      })}
-    </div>
+        </div>
+
+        {/* Other players positioned around the table */}
+        {otherPlayers.map((player, index) => {
+          const pos = positions[index] || { left: '50%', top: '50%' };
+
+          return (
+            <div
+              key={player.id}
+              className="absolute transform -translate-x-1/2 -translate-y-1/2 z-20 transition-all duration-300"
+              style={{
+                left: pos.left,
+                top: pos.top,
+              }}
+            >
+              {player.element}
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 }

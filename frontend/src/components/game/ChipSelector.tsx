@@ -59,24 +59,24 @@ export function ChipSelector({
   }, []);
 
   return (
-    <div className="bg-gray-800/80 rounded-lg p-4">
-      <h3 className="text-white font-semibold mb-3 text-center">
+    <div className="bg-gray-800/80 rounded-lg p-2 sm:p-4">
+      <h3 className="text-white font-semibold mb-2 sm:mb-3 text-center text-sm sm:text-base">
         Select {colorNames[currentColor]} Chip
       </h3>
 
-      <div className="flex gap-3 justify-center flex-wrap">
+      <div className="flex gap-2 sm:gap-3 justify-center flex-wrap">
         {currentChips.map((chip) => (
           <Chip
             key={chip.id}
             chip={chip}
             onClick={() => handleChipClick(chip)}
             disabled={disabled || !!myChip}
-            size="lg"
+            size="md"
             chipRef={setChipRef(chip.id)}
           />
         ))}
         {!myChip && currentChips.length === 0 && (
-          <p className="text-gray-400 text-center">All chips taken</p>
+          <p className="text-gray-400 text-center text-sm">All chips taken</p>
         )}
       </div>
     </div>

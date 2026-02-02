@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Oswald } from 'next/font/google';
 import { ToastProvider } from '@/components/providers/ToastProvider';
 import './globals.css';
@@ -16,6 +16,13 @@ const oswald = Oswald({
 export const metadata: Metadata = {
   title: 'The Pirates - Cooperative Poker Game',
   description: 'A web-based multiplayer cooperative poker game',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({

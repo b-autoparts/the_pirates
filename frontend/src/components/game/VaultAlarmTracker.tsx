@@ -10,7 +10,7 @@ function TreasureIcon({ filled }: { filled: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className={`w-6 h-6 transition-all duration-300 ${
+      className={`w-4 h-4 sm:w-6 sm:h-6 transition-all duration-300 ${
         filled ? 'text-yellow-400 drop-shadow-[0_0_6px_rgba(250,204,21,0.7)]' : 'text-gray-600'
       }`}
       fill="currentColor"
@@ -31,7 +31,7 @@ function TrapIcon({ filled }: { filled: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className={`w-6 h-6 transition-all duration-300 ${
+      className={`w-4 h-4 sm:w-6 sm:h-6 transition-all duration-300 ${
         filled ? 'text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.7)]' : 'text-gray-600'
       }`}
       fill="currentColor"
@@ -61,7 +61,7 @@ function ProgressBar({
   const percentage = (current / max) * 100;
 
   return (
-    <div className="relative w-24 h-2 bg-gray-700 rounded-full overflow-hidden">
+    <div className="relative w-16 sm:w-24 h-1.5 sm:h-2 bg-gray-700 rounded-full overflow-hidden">
       <div
         className={`absolute inset-y-0 left-0 ${colorClass} rounded-full transition-all duration-500 ease-out ${
           current > 0 ? glowClass : ''
@@ -103,22 +103,23 @@ export function VaultAlarmTracker({
   };
 
   return (
-    <div className="flex items-center gap-4 glass-effect px-5 py-3 rounded-xl">
+    <div className="flex items-center gap-2 sm:gap-4 glass-effect px-2 sm:px-5 py-2 sm:py-3 rounded-xl">
       {/* Expedition Badge */}
       <div className="flex flex-col items-center">
-        <span className="text-xs text-gray-400 uppercase tracking-wider">Expedition</span>
-        <span className="text-2xl font-display font-bold text-white">{currentHeist}</span>
+        <span className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Exp.</span>
+        <span className="text-lg sm:text-2xl font-display font-bold text-white">{currentHeist}</span>
       </div>
 
-      <div className="w-px h-10 bg-gray-600" />
+      <div className="w-px h-8 sm:h-10 bg-gray-600" />
 
       {/* Treasures Section */}
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2">
-          <span className={`text-sm font-semibold ${getTreasureProgressClass()}`}>
-            Treasures
+      <div className="flex flex-col gap-0.5 sm:gap-1">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <span className={`text-xs sm:text-sm font-semibold ${getTreasureProgressClass()}`}>
+            <span className="hidden sm:inline">Treasures</span>
+            <span className="sm:hidden">Tres.</span>
           </span>
-          <span className="text-xs text-gray-400">
+          <span className="text-[10px] sm:text-xs text-gray-400">
             {vaultsOpened}/3
           </span>
         </div>
@@ -135,15 +136,15 @@ export function VaultAlarmTracker({
         </div>
       </div>
 
-      <div className="w-px h-10 bg-gray-600" />
+      <div className="w-px h-8 sm:h-10 bg-gray-600" />
 
       {/* Traps Section */}
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2">
-          <span className={`text-sm font-semibold ${getAlarmUrgencyClass()}`}>
+      <div className="flex flex-col gap-0.5 sm:gap-1">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <span className={`text-xs sm:text-sm font-semibold ${getAlarmUrgencyClass()}`}>
             Traps
           </span>
-          <span className="text-xs text-gray-400">
+          <span className="text-[10px] sm:text-xs text-gray-400">
             {alarmsTriggered}/3
           </span>
         </div>
